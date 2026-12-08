@@ -4,195 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finanças - Cartão</title>
-    
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#feeac7">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Bibliotecas com versão fixa (não quebram sozinhas quando saírem versões novas) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-color: #feeac7; --surface-color: #fdf5e6; 
-            --primary-color: #d88180; --text-color: #724319; --border-color: #f7b1b0; 
-        }
-        :root.theme-peachy-glow {
-            --bg-color: #472d30ff; --surface-color: #723d46ff; 
-            --primary-color: #e26d5cff; --text-color: #ffe1a8ff; --border-color: #c9cba3ff; 
-        }
-        :root.theme-summer-dream {
-            --bg-color: #fdfcdcff; --surface-color: #fed9b7ff; 
-            --primary-color: #f07167ff; --text-color: #0081a7ff; --border-color: #00afb9ff; 
-        }
-        :root.theme-ocean-pearl {
-            --bg-color: #edf6f9ff; --surface-color: #ffddd2ff; 
-            --primary-color: #e29578ff; --text-color: #006d77ff; --border-color: #83c5beff; 
-        }
-        :root.theme-fresh-greens {
-            --bg-color: #2d4a22; --surface-color: #386641; 
-            --primary-color: #a7c957; --text-color: #f2e8cf; --border-color: #6a994e;
-        }      
-        :root.theme-cozy-earth {
-            --bg-color: #d2d0baff; --surface-color: #e5c1bdff; 
-            --primary-color: #7b9e87ff; --text-color: #5e747fff; --border-color: #b6be9cff; 
-        }
 
-        body {
-            font-family: 'Fredoka', sans-serif; font-weight: 400;
-            background-color: var(--bg-color); color: var(--text-color);
-            margin: 0; padding: 20px; display: flex; justify-content: center;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        
-        .container {
-            background-color: var(--surface-color); padding: 24px; border-radius: 12px;
-            width: 100%; max-width: 450px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            margin-bottom: 20px; transition: background-color 0.3s;
-        }
-        
-        .header-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        
-        .btn-icon {
-            background: transparent; color: var(--primary-color); border: none;
-            font-size: 1.8em; cursor: pointer; transition: transform 0.2s; padding: 0;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .btn-icon:hover { transform: scale(1.1); }
-
-        h2 { margin-top: 0; color: var(--primary-color); font-weight: 600; letter-spacing: 0.5px; }
-        h3 { font-weight: 600; }
-        
-        .form-group { margin-bottom: 16px; }
-        label { display: block; margin-bottom: 6px; font-size: 0.95em; font-weight: 500;}
-        
-        input, select {
-            width: 100%; padding: 10px; background-color: var(--bg-color);
-            border: 1px solid var(--border-color); color: var(--text-color);
-            border-radius: 8px; box-sizing: border-box; font-family: 'Fredoka', sans-serif;
-            transition: border-color 0.2s;
-        }
-        input:focus, select:focus { outline: none; border-color: var(--primary-color); }
-        input[type="date"], input[type="month"] { color-scheme: light dark; }
-        
-        .quick-add-container { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 5px; }
-        .btn-quick {
-            white-space: nowrap; padding: 6px 12px; font-size: 0.85em; font-weight: 500;
-            background-color: transparent; color: var(--primary-color);
-            border: 1px solid var(--primary-color); border-radius: 20px;
-            font-family: 'Fredoka', sans-serif; cursor: pointer; width: auto; margin: 0; 
-            transition: all 0.2s; display: flex; align-items: center; gap: 4px;
-        }
-        .btn-quick:hover { background-color: var(--primary-color); color: var(--bg-color); }
-
-        .checkbox-group { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .checkbox-group input { width: auto; }
-        .parcelas-container { display: none; gap: 10px; margin-top: 10px; }
-        .parcelas-container.visible { display: flex; }
-        
-        button[type="submit"] {
-            width: 100%; padding: 14px; background-color: var(--primary-color); color: var(--bg-color); 
-            border: none; border-radius: 8px; font-weight: 600; font-size: 1em; 
-            font-family: 'Fredoka', sans-serif; cursor: pointer; margin-top: 10px; transition: opacity 0.2s;
-        }
-        button[type="submit"]:hover { opacity: 0.8; }
-        
-        .dashboard {
-            background-color: var(--surface-color); padding: 16px; border-radius: 12px;
-            margin-bottom: 24px; border: 1px solid var(--border-color);
-        }
-        
-        .progress-text { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 1em; font-weight: 500; }
-        .bloco-fatura { display: flex; align-items: center; gap: 8px; }
-        
-        .input-mes {
-            background-color: var(--bg-color); color: var(--primary-color); 
-            border: 1px solid var(--primary-color); border-radius: 20px; padding: 4px 10px; 
-            font-family: 'Fredoka', sans-serif; font-size: 0.9em; font-weight: 600; 
-            width: auto; max-width: 150px; cursor: pointer; outline: none;
-        }
-        
-        .valor-total { white-space: nowrap; font-size: 0.95em; font-weight: 600; }
-
-        .progress-bg {
-            background-color: var(--bg-color); border-radius: 8px; height: 16px;
-            width: 100%; overflow: hidden; border: 1px solid var(--border-color);
-        }
-        .progress-fill {
-            height: 100%; width: 0%; background-color: var(--primary-color); transition: width 0.4s ease, background-color 0.4s ease;
-        }
-        
-        .chart-container { margin-top: 24px; margin-bottom: 20px; display: none; }
-        
-        .ai-feedback {
-            background-color: var(--bg-color); border-left: 4px solid var(--primary-color);
-            padding: 14px 16px; border-radius: 0 12px 12px 0; font-size: 0.95em;
-            line-height: 1.5; color: var(--text-color); margin-bottom: 24px;
-        }
-        .ai-feedback span.destaque { color: var(--primary-color); font-weight: 600; }
-        .ai-feedback .ofensiva { 
-            display: inline-flex; align-items: center; gap: 6px;
-            background-color: var(--primary-color); color: var(--bg-color); 
-            padding: 4px 10px; border-radius: 12px; font-size: 0.9em; font-weight: 600; margin-top: 8px;
-        }
-
-        .historico-container {
-            background-color: var(--surface-color); padding: 16px; border-radius: 12px;
-            border: 1px solid var(--border-color); overflow-x: auto;
-        }
-        .historico-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-        .historico-header h3 { margin: 0; font-size: 1.1em; color: var(--primary-color); }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
-        th, td { text-align: left; padding: 12px 4px; border-bottom: 1px solid var(--border-color); }
-        th { font-weight: 500; opacity: 0.8; }
-        
-        .tag-parcela { font-size: 0.8em; background-color: var(--primary-color); color: var(--bg-color); padding: 2px 6px; border-radius: 6px; margin-left: 6px; font-weight: 600;}
-        .btn-delete { 
-            background-color: transparent !important; color: var(--border-color) !important; 
-            width: auto !important; padding: 5px !important; margin: 0 !important; 
-            font-size: 1.3em; border: none; cursor: pointer; display: flex; align-items: center;
-        }
-        .btn-delete:hover { color: #cf6679 !important; }
-
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 1000;
-            padding: 10px;
-        }
-        .modal-overlay.active { display: flex; }
-        
-        .modal-content {
-            background-color: var(--bg-color); 
-            padding: 24px; border-radius: 12px;
-            width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; 
-            border: 2px solid var(--primary-color); 
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
-        }
-        
-        .modal-content h3 { margin-top: 0; color: var(--primary-color); font-size: 1.4em;}
-        .modal-content p { font-size: 0.9em; opacity: 0.8; margin-top: -10px; margin-bottom: 20px;}
-        .shortcut-group { display: flex; gap: 8px; margin-bottom: 10px; }
-
-        #btnResetMonth {
-            background-color: transparent; color: #cf6679; border: 1px solid #cf6679; 
-            padding: 10px; border-radius: 8px; width: 100%; cursor: pointer; 
-            font-family: 'Fredoka', sans-serif; font-weight: 600; display: flex; 
-            justify-content: center; align-items: center; gap: 8px; transition: all 0.2s;
-            margin-bottom: 20px;
-        }
-        #btnResetMonth:hover {
-            background-color: #cf6679; color: var(--bg-color);
-        }
-
-        @media (max-width: 480px) {
-            body { padding: 10px; }
-            .container { padding: 16px; }
-            .progress-text { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .bloco-fatura { width: 100%; justify-content: space-between; }
-            .valor-total { align-self: flex-start; font-size: 1.2em; }
-            .input-mes { max-width: 100%; }
-            .historico-header { flex-direction: column; align-items: flex-start;}
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -200,20 +26,20 @@
     <div class="modal-content">
         <h3 id="modalTitle">Configurações</h3>
         <p id="modalSubtitle">Ajuste suas preferências e metas.</p>
-        
+
         <form id="configForm">
             <div class="form-group">
-                <label>Meta de Gastos do Ciclo (R$)</label>
-                <input type="number" id="configLimite" step="0.01" required>
+                <label for="configLimite">Meta de Gastos do Ciclo (R$)</label>
+                <input type="number" id="configLimite" step="0.01" min="0.01" required>
             </div>
-            
+
             <div class="form-group">
-                <label>Que dia você quer resetar esse ciclo? (1 a 31)</label>
+                <label for="configDia">Que dia você quer resetar esse ciclo? (1 a 31)</label>
                 <input type="number" id="configDia" min="1" max="31" required>
             </div>
 
             <div class="form-group">
-                <label>Paleta de Cores</label>
+                <label for="configTema">Paleta de Cores</label>
                 <select id="configTema">
                     <option value="">Sorvete</option>
                     <option value="theme-peachy-glow">Peachy Glow</option>
@@ -226,10 +52,10 @@
 
             <hr style="border: 1px solid var(--border-color); margin: 20px 0;">
             <h4 style="margin-top:0; margin-bottom:10px; color: var(--primary-color);">Acessos Rápidos</h4>
-            
+
             <div class="shortcut-group">
-                <input type="text" id="shortcut0Name" placeholder="Nome" style="flex: 2;" required>
-                <select id="shortcut0Cat" style="flex: 1;">
+                <input type="text" id="shortcut0Name" placeholder="Nome" aria-label="Nome do atalho 1" style="flex: 2;" required>
+                <select id="shortcut0Cat" aria-label="Categoria do atalho 1" style="flex: 1;">
                     <option value="mercado">Mercado</option>
                     <option value="transporte">Transporte</option>
                     <option value="alimentacao">Alimentação</option>
@@ -239,8 +65,8 @@
                 </select>
             </div>
             <div class="shortcut-group">
-                <input type="text" id="shortcut1Name" placeholder="Nome" style="flex: 2;" required>
-                <select id="shortcut1Cat" style="flex: 1;">
+                <input type="text" id="shortcut1Name" placeholder="Nome" aria-label="Nome do atalho 2" style="flex: 2;" required>
+                <select id="shortcut1Cat" aria-label="Categoria do atalho 2" style="flex: 1;">
                     <option value="mercado">Mercado</option>
                     <option value="transporte">Transporte</option>
                     <option value="alimentacao">Alimentação</option>
@@ -250,8 +76,8 @@
                 </select>
             </div>
             <div class="shortcut-group">
-                <input type="text" id="shortcut2Name" placeholder="Nome" style="flex: 2;" required>
-                <select id="shortcut2Cat" style="flex: 1;">
+                <input type="text" id="shortcut2Name" placeholder="Nome" aria-label="Nome do atalho 3" style="flex: 2;" required>
+                <select id="shortcut2Cat" aria-label="Categoria do atalho 3" style="flex: 1;">
                     <option value="mercado">Mercado</option>
                     <option value="transporte">Transporte</option>
                     <option value="alimentacao">Alimentação</option>
@@ -266,7 +92,7 @@
             <!-- ZONA DE PERIGO -->
             <hr style="border: 1px solid var(--border-color); margin: 0 0 20px 0;">
             <h4 style="margin-top:0; margin-bottom:10px; color: #cf6679;">Zona de Perigo</h4>
-            
+
             <button type="button" id="btnResetMonth">
                 <i class="ph ph-warning-circle" style="font-size: 1.2em;"></i> Apagar gastos de <span id="spanMesReset" style="margin-left:4px;">...</span>
             </button>
@@ -276,46 +102,47 @@
     </div>
 </div>
 
-<div class="container" id="loginContainer">
+<!-- Os dois começam ocultos; o app mostra o certo assim que souber se há login -->
+<div class="container" id="loginContainer" style="display: none;">
     <h2>Login</h2>
     <form id="loginForm">
-        <input type="email" id="email" placeholder="Seu e-mail" required style="margin-bottom: 10px;">
-        <input type="password" id="senha" placeholder="Sua senha" required style="margin-bottom: 10px;">
+        <input type="email" id="email" placeholder="Seu e-mail" aria-label="E-mail" autocomplete="username" required style="margin-bottom: 10px;">
+        <input type="password" id="senha" placeholder="Sua senha" aria-label="Senha" autocomplete="current-password" required style="margin-bottom: 10px;">
         <button type="submit">Entrar</button>
     </form>
 </div>
 
-<div class="container" id="appContainer">
-    
+<div class="container" id="appContainer" style="display: none;">
+
     <div class="header-tools">
         <h2 style="margin: 0;">Finanças</h2>
-        <button id="btnSettings" class="btn-icon" title="Configurações"><i class="ph ph-gear-six"></i></button>
+        <button id="btnSettings" class="btn-icon" title="Configurações" aria-label="Abrir configurações"><i class="ph ph-gear-six"></i></button>
     </div>
-    
+
     <h3 style="font-size: 1.1em; color: var(--primary-color); margin-bottom: 8px; margin-top: 0;">Registrar Gasto</h3>
-    
+
     <div class="quick-add-container" id="containerAtalhos">
         <!-- Preenchido via JS -->
     </div>
 
     <form id="financeForm" style="margin-bottom: 24px;">
         <div class="form-group">
-            <label>Valor (R$)</label>
+            <label for="valor">Valor (R$)</label>
             <input type="number" id="valor" step="0.01" placeholder="Ex: 45.90" required>
         </div>
 
         <div class="form-group">
-            <label>Local / Descrição</label>
+            <label for="local">Local / Descrição</label>
             <input type="text" id="local" placeholder="Ex: Mercado" required>
         </div>
 
         <div class="form-group">
-            <label>Data da Compra</label>
+            <label for="dataGasto">Data da Compra</label>
             <input type="date" id="dataGasto" required>
         </div>
 
         <div class="form-group">
-            <label>Categoria</label>
+            <label for="categoria">Categoria</label>
             <select id="categoria" required>
                 <option value="mercado">Mercado</option>
                 <option value="transporte">Transporte</option>
@@ -331,14 +158,14 @@
                 <input type="checkbox" id="isParcelado">
                 Compra parcelada?
             </label>
-            
+
             <div class="parcelas-container" id="parcelasDiv">
                 <div style="flex: 1;">
-                    <label>Parcela atual</label>
+                    <label for="parcelaAtual">Parcela atual</label>
                     <input type="number" id="parcelaAtual" min="1" value="1">
                 </div>
                 <div style="flex: 1;">
-                    <label>De quantas?</label>
+                    <label for="parcelaTotal">De quantas?</label>
                     <input type="number" id="parcelaTotal" min="2" value="2">
                 </div>
             </div>
@@ -353,7 +180,7 @@
         <div class="progress-text">
             <div class="bloco-fatura">
                 <span>Fatura:</span>
-                <input type="month" id="filtroMes" class="input-mes">
+                <input type="month" id="filtroMes" class="input-mes" aria-label="Mês da fatura">
             </div>
             <span id="valorTotal" class="valor-total">R$ 0,00 / R$ 0,00</span>
         </div>
@@ -361,11 +188,11 @@
             <div class="progress-fill" id="barraProgresso"></div>
         </div>
     </div>
-    
+
     <div class="chart-container" id="chartContainer">
-        <canvas id="meuGrafico"></canvas>
+        <canvas id="meuGrafico" aria-label="Gráfico de gastos por categoria" role="img"></canvas>
     </div>
-    
+
     <div class="ai-feedback" id="aiFeedback">
         Carregando análise...
     </div>
@@ -373,15 +200,15 @@
     <div class="historico-container">
         <div class="historico-header">
             <h3>Histórico deste ciclo</h3>
-            
+
             <div style="display: flex; gap: 8px;">
-                <input type="file" id="inputImportCSV" accept=".csv" style="display: none;">
-                
-                <button id="btnImportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
+                <input type="file" id="inputImportCSV" accept=".csv,text/csv" style="display: none;">
+
+                <button type="button" id="btnImportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
                     <i class="ph ph-upload-simple"></i> Importar
                 </button>
-                
-                <button id="btnExportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
+
+                <button type="button" id="btnExportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
                     <i class="ph ph-download-simple"></i> Exportar
                 </button>
             </div>
@@ -392,7 +219,7 @@
                     <th>Data</th>
                     <th>Local / Categoria</th>
                     <th style="text-align: right;">Valor</th>
-                    <th></th>
+                    <th><span style="position:absolute;left:-9999px;">Ações</span></th>
                 </tr>
             </thead>
             <tbody id="corpoTabela">
@@ -402,535 +229,15 @@
     </div>
 </div>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue, remove, off } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+<script type="module" src="js/app.js"></script>
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyBRO8iETqoCnvNk-uS3kop1qWYUkHvylS0",
-        authDomain: "financas-e5595.firebaseapp.com",
-        databaseURL: "https://financas-e5595-default-rtdb.firebaseio.com",
-        projectId: "financas-e5595",
-        storageBucket: "financas-e5595.firebasestorage.app",
-        messagingSenderId: "360293437041",
-        appId: "1:360293437041:web:bcb0fee0f05ce4e68d15d0"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const auth = getAuth(app);
-
-    const appContainer = document.getElementById('appContainer');
-    const loginContainer = document.getElementById('loginContainer');
-    const financeForm = document.getElementById('financeForm');
-    const corpoTabela = document.getElementById('corpoTabela');
-    const filtroMes = document.getElementById('filtroMes');
-    const inputDataGasto = document.getElementById('dataGasto');
-    const chartContainer = document.getElementById('chartContainer');
-    
-    appContainer.style.display = 'none';
-    
-    let graficoInstancia = null;
-    let listenerAtual = null;
-    let dadosAtuaisCSV = null; 
-    let globalUid = null;
-
-    let userConfig = {
-        limite: 800.00,
-        diaFechamento: 1,
-        tema: '', // Ice Cream
-        atalhos: [
-            { nome: 'Mercado', cat: 'mercado' },
-            { nome: 'Transporte', cat: 'transporte' },
-            { nome: 'Farmácia', cat: 'saude' }
-        ]
-    };
-
-    inputDataGasto.value = new Date().toISOString().split('T')[0];
-    Chart.defaults.font.family = "'Fredoka', sans-serif";
-
-    const getChartColors = () => {
-        const theme = document.documentElement.className;
-        if (theme === 'theme-peachy-glow') return ['#e26d5c', '#c9cba3', '#ffe1a8', '#f4a261', '#e5989b', '#2a9d8f'];
-        if (theme === 'theme-summer-dream') return ['#f07167', '#00afb9', '#0081a7', '#f4a261', '#9d4edd', '#84a98c'];
-        if (theme === 'theme-ocean-pearl') return ['#e29578', '#83c5be', '#006d77', '#d62828', '#f4a261', '#a5a58d'];
-        if (theme === 'theme-fresh-greens') return ['#f4a261', '#2a9d8f', '#e9c46a', '#e76f51', '#264653', '#8ab17d'];
-        if (theme === 'theme-cozy-earth') return ['#7b9e87', '#5e747f', '#b6be9c', '#e26d5c', '#e9c46a', '#9ca89e'];
-        return ['#ff9aa2', '#a0c4ff', '#ffd166', '#80ed99', '#724319', '#d88180']; 
-    };
-
-    const configModal = document.getElementById('configModal');
-
-    function abrirModalConfig(isFirstTime = false) {
-        if (isFirstTime) {
-            document.getElementById('modalTitle').innerText = "Mais um ciclo!";
-            document.getElementById('modalSubtitle').innerText = "Qual sua meta de gastos esse mês?\n(Não se preocupe, você poderá alterar isso depois se necessário)";
-            document.getElementById('btnCloseModal').style.display = 'none';
-        } else {
-            document.getElementById('modalTitle').innerText = "Configurações";
-            document.getElementById('modalSubtitle').innerText = "Ajuste suas metas e o visual do app.";
-            document.getElementById('btnCloseModal').style.display = 'flex';
-        }
-
-        document.getElementById('configLimite').value = userConfig.limite;
-        document.getElementById('configDia').value = userConfig.diaFechamento;
-        document.getElementById('configTema').value = userConfig.tema;
-        
-        for(let i=0; i<3; i++) {
-            if(userConfig.atalhos[i]) {
-                document.getElementById(`shortcut${i}Name`).value = userConfig.atalhos[i].nome;
-                document.getElementById(`shortcut${i}Cat`).value = userConfig.atalhos[i].cat;
-            }
-        }
-        
-        document.getElementById('spanMesReset').innerText = filtroMes.value || "este mês";
-
-        configModal.classList.add('active');
-    }
-
-    document.getElementById('btnCloseModal').addEventListener('click', () => { configModal.classList.remove('active'); });
-    configModal.addEventListener('click', (e) => {
-        if (e.target === configModal && document.getElementById('btnCloseModal').style.display !== 'none') {
-            configModal.classList.remove('active');
-        }
-    });
-
-    document.getElementById('configForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const novaConfig = {
-            limite: parseFloat(document.getElementById('configLimite').value),
-            diaFechamento: parseInt(document.getElementById('configDia').value, 10),
-            tema: document.getElementById('configTema').value,
-            atalhos: [
-                { nome: document.getElementById('shortcut0Name').value.trim(), cat: document.getElementById('shortcut0Cat').value },
-                { nome: document.getElementById('shortcut1Name').value.trim(), cat: document.getElementById('shortcut1Cat').value },
-                { nome: document.getElementById('shortcut2Name').value.trim(), cat: document.getElementById('shortcut2Cat').value }
-            ]
-        };
-
-        await set(ref(db, `financas/${globalUid}/config`), novaConfig);
-        configModal.classList.remove('active');
-    });
-
-    document.getElementById('btnResetMonth').addEventListener('click', async () => {
-        const mesAtual = filtroMes.value;
-        if (!mesAtual) return;
-        
-        const confirmacao = confirm(`⚠️ ATENÇÃO: Tem certeza ABSOLUTA que deseja apagar TODOS os gastos do mês ${mesAtual}? Isso não pode ser desfeito.`);
-        
-        if (confirmacao) {
-            const btnReset = document.getElementById('btnResetMonth');
-            btnReset.innerText = "Apagando...";
-            try {
-                await remove(ref(db, `financas/${globalUid}/faturas/${mesAtual}`));
-                alert(`Todos os gastos de ${mesAtual} foram apagados com sucesso!`);
-                configModal.classList.remove('active');
-            } catch (e) {
-                alert("Erro ao apagar os dados. Verifique a conexão.");
-            } finally {
-                btnReset.innerHTML = `<i class="ph ph-warning-circle" style="font-size: 1.2em;"></i> Apagar gastos de <span id="spanMesReset" style="margin-left:4px;">${mesAtual}</span>`;
-            }
-        }
-    });
-
-    document.getElementById('btnSettings').addEventListener('click', () => abrirModalConfig(false));
-
-    function aplicarConfiguracoesNaTela() {
-        document.documentElement.className = userConfig.tema;
-        
-        const containerAtalhos = document.getElementById('containerAtalhos');
-        containerAtalhos.innerHTML = '';
-        userConfig.atalhos.forEach(atalho => {
-            if (atalho.nome) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'btn-quick';
-                btn.innerHTML = `<i class="ph ph-lightning"></i> ${atalho.nome}`;
-                btn.addEventListener('click', () => {
-                    document.getElementById('local').value = atalho.nome;
-                    document.getElementById('categoria').value = atalho.cat;
-                    document.getElementById('valor').focus();
-                });
-                containerAtalhos.appendChild(btn);
-            }
-        });
-
-        if (graficoInstancia) {
-            graficoInstancia.data.datasets[0].backgroundColor = getChartColors();
-            graficoInstancia.options.plugins.legend.labels.color = getComputedStyle(document.body).getPropertyValue('--text-color').trim();
-            graficoInstancia.update();
-        }
-    }
-
-    // NOVA REGRA DE NOMENCLATURA: O mês do ciclo é o mês em que a fatura ABRE
-    function obterMesFaturaParaData(dataIsoString) {
-        const partes = dataIsoString.split('T')[0].split('-');
-        let ano = parseInt(partes[0], 10);
-        let mes = parseInt(partes[1], 10);
-        let dia = parseInt(partes[2], 10);
-
-        if (dia <= userConfig.diaFechamento) {
-            mes = mes - 1;
-            if (mes === 0) {
-                mes = 12;
-                ano = ano - 1;
-            }
-        }
-        
-        return `${ano}-${String(mes).padStart(2, '0')}`;
-    }
-
-    function gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, listaGastos) {
-        const aiBox = document.getElementById('aiFeedback');
-        
-        if (totalGasto === 0) {
-            aiBox.innerHTML = "Fatura sem lançamentos. Ótimo momento para planejar os próximos passos.";
-            chartContainer.style.display = 'none';
-            return;
-        }
-
-        chartContainer.style.display = 'block';
-
-        const labels = Object.keys(dadosCategorias);
-        const valores = Object.values(dadosCategorias);
-        
-        const ctx = document.getElementById('meuGrafico').getContext('2d');
-        if (graficoInstancia) { graficoInstancia.destroy(); }
-        
-        graficoInstancia = new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: labels.map(l => l.charAt(0).toUpperCase() + l.slice(1)),
-                datasets: [{ data: valores, backgroundColor: getChartColors(), borderWidth: 0, hoverOffset: 4 }]
-            },
-            options: { plugins: { legend: { labels: { color: getComputedStyle(document.body).getPropertyValue('--text-color').trim(), font: {family: "'Fredoka', sans-serif"} } } } }
-        });
-
-        let maiorCategoria = labels[0];
-        let maiorValor = valores[0];
-        for (let i = 1; i < labels.length; i++) {
-            if (valores[i] > maiorValor) { maiorValor = valores[i]; maiorCategoria = labels[i]; }
-        }
-
-        const porcentagemTotal = ((totalGasto / userConfig.limite) * 100).toFixed(0);
-        let dica = `Consumo: <span class="destaque">${porcentagemTotal}%</span> da meta de R$ ${userConfig.limite.toFixed(2)}. `;
-
-        const dataHojeIso = new Date().toISOString();
-        const mesAtualReal = obterMesFaturaParaData(dataHojeIso);
-        
-        if (mesDesejado === mesAtualReal) {
-            const agora = new Date();
-            let dataFechamento = new Date(agora.getFullYear(), agora.getMonth(), userConfig.diaFechamento);
-            if (agora.getDate() > userConfig.diaFechamento) { dataFechamento.setMonth(dataFechamento.getMonth() + 1); }
-            
-            const diasRestantes = Math.ceil((dataFechamento - agora) / (1000 * 60 * 60 * 24));
-            const saldoDisponivel = userConfig.limite - totalGasto;
-
-            if (saldoDisponivel > 0 && diasRestantes > 0) {
-                const mediaDiaria = saldoDisponivel / diasRestantes;
-                dica += `<br><br><i class="ph-fill ph-hourglass-high"></i> <b>Ritmo ideal:</b> Faltam ${diasRestantes} dias para virar a fatura. Limite seguro: <b>R$ ${mediaDiaria.toFixed(2)}</b>/dia.`;
-                
-                if (listaGastos && listaGastos.length > 0) {
-                    const dataUltimoGastoStr = listaGastos[0].data.split('T')[0];
-                    const [anoUlt, mesUlt, diaUlt] = dataUltimoGastoStr.split('-');
-                    
-                    const ultimoGastoObj = new Date(anoUlt, mesUlt - 1, diaUlt);
-                    ultimoGastoObj.setHours(0,0,0,0);
-                    
-                    const hoje = new Date(); 
-                    hoje.setHours(0,0,0,0);
-                    
-                    const diffTime = hoje - ultimoGastoObj;
-                    const diasSemGastar = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-                    
-                    if (diasSemGastar > 0) {
-                        const valorAcumulado = mediaDiaria * diasSemGastar;
-                        dica += `<br><span class="ofensiva"><i class="ph-fill ph-fire"></i> ${diasSemGastar} dia(s) sem passar o cartão! Você pode gastar R$ ${valorAcumulado.toFixed(2)} hoje!</span>`;
-                    }
-                }
-            } else if (saldoDisponivel <= 0) {
-                dica += `<br><br><i class="ph-fill ph-warning-circle" style="color: #cf6679;"></i> <b>Alerta:</b> O limite esgotou! Congele o cartão até o fechamento.`;
-            }
-        } else {
-            dica += `<br><br><i class="ph-fill ph-clock-counter-clockwise"></i> <i>Exibindo histórico de um ciclo passado.</i>`;
-        }
-
-        if (maiorCategoria === 'mercado') {
-            dica += `<br><br><i class="ph-fill ph-shopping-cart"></i> O maior gasto foi com <span class="destaque">MERCADO</span> (R$ ${maiorValor.toFixed(2)}).`;
-        } else {
-            dica += `<br><br><i class="ph-fill ph-magnifying-glass"></i> O maior ralo financeiro deste ciclo foi <span class="destaque">${maiorCategoria.toUpperCase()}</span> (R$ ${maiorValor.toFixed(2)}).`;
-        }
-        aiBox.innerHTML = dica;
-    }
-
-    function carregarDashboard(mesDesejado) {
-        if (listenerAtual) { off(listenerAtual); }
-        
-        listenerAtual = ref(db, `financas/${globalUid}/faturas/${mesDesejado}`);
-
-        onValue(listenerAtual, (snapshot) => {
-            let totalGasto = 0;
-            const dados = snapshot.val();
-            dadosAtuaisCSV = dados; 
-            const dadosCategorias = { mercado: 0, transporte: 0, alimentacao: 0, saude: 0, lazer: 0, outros: 0 };
-            
-            corpoTabela.innerHTML = '';
-            let listaGastos = [];
-
-            if (dados) {
-                listaGastos = Object.keys(dados).map(key => {
-                    return { id: key, ...dados[key] };
-                }).sort((a, b) => new Date(b.data) - new Date(a.data));
-
-                for (const gasto of listaGastos) {
-                    totalGasto += gasto.valor;
-                    if (dadosCategorias[gasto.categoria] !== undefined) {
-                        dadosCategorias[gasto.categoria] += gasto.valor;
-                    } else {
-                        dadosCategorias['outros'] += gasto.valor;
-                    }
-
-                    const dataSplited = gasto.data.split('T')[0].split('-');
-                    const dia = dataSplited[2];
-                    const mes = dataSplited[1];
-                    let textoParcela = gasto.parcelado ? `<span class="tag-parcela">${gasto.parcelaAtual}/${gasto.parcelaTotal}</span>` : '';
-
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${dia}/${mes}</td>
-                        <td>${gasto.local} ${textoParcela}<br><small style="opacity: 0.6;">${gasto.categoria.toUpperCase()}</small></td>
-                        <td style="text-align: right; font-weight: bold;">R$ ${gasto.valor.toFixed(2)}</td>
-                        <td style="text-align: center;">
-                            <button class="btn-delete" data-id="${gasto.id}" data-mes="${mesDesejado}">
-                                <i class="ph ph-trash"></i>
-                            </button>
-                        </td>
-                    `;
-                    corpoTabela.appendChild(tr);
-                }
-            } else {
-                corpoTabela.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; opacity: 0.6;">Nenhum gasto neste ciclo.</td></tr>';
-            }
-
-            let porcentagem = (totalGasto / userConfig.limite) * 100;
-            if (porcentagem > 100) porcentagem = 100;
-
-            document.getElementById('valorTotal').innerText = `R$ ${totalGasto.toFixed(2)} / R$ ${userConfig.limite.toFixed(2)}`;
-            const barra = document.getElementById('barraProgresso');
-            barra.style.width = `${porcentagem}%`;
-            barra.style.backgroundColor = porcentagem >= 100 ? '#cf6679' : 'var(--primary-color)';
-            
-            gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, listaGastos);
+<script>
+    // Registra o Service Worker: é isso que libera a instalação do PWA e o cache offline
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW não registrado:', e));
         });
     }
-
-    document.getElementById('btnExportar').addEventListener('click', () => {
-        if (!dadosAtuaisCSV) { alert("Não há dados registrados neste mês para exportar."); return; }
-
-        const listaGastos = Object.keys(dadosAtuaisCSV).map(key => {
-            return { id: key, ...dadosAtuaisCSV[key] };
-        }).sort((a, b) => new Date(a.data) - new Date(b.data)); 
-
-        let csvContent = "Data,Local,Categoria,Valor,Parcela\n";
-        listaGastos.forEach(g => {
-            const dataSplited = g.data.split('T')[0].split('-');
-            const dataFormatada = `${dataSplited[2]}/${dataSplited[1]}/${dataSplited[0]}`;
-            const parcela = g.parcelado ? `${g.parcelaAtual}/${g.parcelaTotal}` : "Nao";
-            const localTratado = `"${g.local.replace(/"/g, '""')}"`;
-            csvContent += `${dataFormatada},${localTratado},${g.categoria},${g.valor.toFixed(2)},${parcela}\n`;
-        });
-
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `fatura_${filtroMes.value}.csv`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    });
-
-    const inputImportCSV = document.getElementById('inputImportCSV');
-    document.getElementById('btnImportar').addEventListener('click', () => { inputImportCSV.click(); });
-
-    inputImportCSV.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-            const text = event.target.result;
-            const lines = text.split('\n').filter(line => line.trim() !== '');
-            if (lines.length <= 1) { alert("O arquivo CSV está vazio ou inválido."); return; }
-
-            const mesDestino = filtroMes.value;
-            if (!confirm(`Deseja importar ${lines.length - 1} gasto(s) para o ciclo de ${mesDestino}?`)) {
-                inputImportCSV.value = '';
-                return;
-            }
-
-            const faturaRef = ref(db, `financas/${globalUid}/faturas/${mesDestino}`);
-            let importCount = 0;
-
-            function parseCSVRow(str) {
-                const result = [];
-                let curVal = '';
-                let inQuotes = false;
-                for (let i = 0; i < str.length; i++) {
-                    let char = str[i];
-                    if (char === '"') {
-                        if (inQuotes && str[i+1] === '"') { curVal += '"'; i++; } 
-                        else { inQuotes = !inQuotes; }
-                    } else if (char === ',' && !inQuotes) { result.push(curVal); curVal = ''; } 
-                    else { curVal += char; }
-                }
-                result.push(curVal);
-                return result;
-            }
-
-            try {
-                for (let i = 1; i < lines.length; i++) {
-                    const cols = parseCSVRow(lines[i].trim());
-                    if (cols.length >= 4) {
-                        const [dataCsv, localCsv, categoriaCsv, valorCsv, parcelaCsv] = cols;
-                        const [d, m, y] = dataCsv.split('/');
-                        const dataFormatada = `${y}-${m}-${d}T12:00:00`;
-
-                        const isParcelado = parcelaCsv !== "Nao" && parcelaCsv !== undefined && parcelaCsv.includes("/");
-                        let pAtual = 1, pTotal = 1;
-                        if (isParcelado) {
-                            const partes = parcelaCsv.split('/');
-                            pAtual = parseInt(partes[0], 10);
-                            pTotal = parseInt(partes[1], 10);
-                        }
-
-                        const novoGasto = {
-                            data: dataFormatada, local: localCsv, categoria: categoriaCsv,
-                            valor: parseFloat(valorCsv), parcelado: isParcelado,
-                            parcelaAtual: pAtual, parcelaTotal: pTotal
-                        };
-                        await set(push(faturaRef), novoGasto);
-                        importCount++;
-                    }
-                }
-                alert(`${importCount} gasto(s) importado(s) com sucesso para o mês de ${mesDestino}!`);
-            } catch (error) {
-                alert("Erro ao importar alguns dados. Verifique o formato do arquivo.");
-            } finally { inputImportCSV.value = ''; }
-        };
-        reader.readAsText(file);
-    });
-
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            globalUid = user.uid; 
-            loginContainer.style.display = 'none';
-            appContainer.style.display = 'block';
-            
-            onValue(ref(db, `financas/${globalUid}/config`), (snap) => {
-                let isFirstTime = false;
-                if (snap.exists()) {
-                    userConfig = snap.val();
-                } else { isFirstTime = true; }
-
-                aplicarConfiguracoesNaTela();
-                if (isFirstTime) abrirModalConfig(true);
-
-                const dataHojeIso = new Date().toISOString();
-                const mesInicial = obterMesFaturaParaData(dataHojeIso);
-                if (!filtroMes.value) { filtroMes.value = mesInicial; }
-                carregarDashboard(filtroMes.value);
-            });
-        } else {
-            loginContainer.style.display = 'block';
-            appContainer.style.display = 'none';
-        }
-    });
-
-    filtroMes.addEventListener('change', (e) => { carregarDashboard(e.target.value); });
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        try { await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('senha').value); } 
-        catch (error) { alert("Erro ao fazer login: Verifique e-mail e senha."); }
-    });
-
-    document.getElementById('isParcelado').addEventListener('change', (e) => {
-        document.getElementById('parcelasDiv').classList.toggle('visible', e.target.checked);
-    });
-
-    financeForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btnSubmit = financeForm.querySelector('button[type="submit"]');
-        btnSubmit.disabled = true;
-        btnSubmit.innerText = "Calculando parcelas...";
-
-        const isParcelado = document.getElementById('isParcelado').checked;
-        const pAtual = isParcelado ? parseInt(document.getElementById('parcelaAtual').value, 10) : 1;
-        const pTotal = isParcelado ? parseInt(document.getElementById('parcelaTotal').value, 10) : 1;
-        
-        const dataSelecionada = document.getElementById('dataGasto').value; 
-        
-        const agora = new Date();
-        const horaLocal = String(agora.getHours()).padStart(2, '0') + ':' + 
-                          String(agora.getMinutes()).padStart(2, '0') + ':' + 
-                          String(agora.getSeconds()).padStart(2, '0');
-        
-        let parcelasSalvas = 0;
-        let totalIteracoes = isParcelado ? (pTotal - pAtual + 1) : 1;
-
-        try {
-            for (let i = 0; i < totalIteracoes; i++) {
-                let dataInst = new Date(dataSelecionada + 'T12:00:00');
-                dataInst.setMonth(dataInst.getMonth() + i);
-                
-                let anoInst = dataInst.getFullYear();
-                let mesInst = String(dataInst.getMonth() + 1).padStart(2, '0');
-                let diaInst = String(dataInst.getDate()).padStart(2, '0');
-                let dataFinalString = `${anoInst}-${mesInst}-${diaInst}T${horaLocal}`;
-                
-                let faturaMesStr = obterMesFaturaParaData(dataFinalString);
-
-                const novoGasto = {
-                    valor: parseFloat(document.getElementById('valor').value),
-                    local: document.getElementById('local').value.trim(),
-                    categoria: document.getElementById('categoria').value,
-                    data: dataFinalString, 
-                    parcelado: isParcelado,
-                    parcelaAtual: pAtual + i,
-                    parcelaTotal: pTotal
-                };
-
-                await set(push(ref(db, `financas/${globalUid}/faturas/${faturaMesStr}`)), novoGasto);
-                parcelasSalvas++;
-            }
-
-            financeForm.reset();
-            inputDataGasto.value = new Date().toISOString().split('T')[0];
-            document.getElementById('parcelasDiv').classList.remove('visible');
-            
-            carregarDashboard(filtroMes.value);
-            
-            if(parcelasSalvas > 1) {
-                alert(`${parcelasSalvas} parcelas foram agendadas com sucesso nas próximas faturas!`);
-            }
-
-        } catch (erro) {
-            alert("Erro ao salvar. Verifique se as regras do Firebase foram atualizadas.");
-        } finally {
-            btnSubmit.disabled = false;
-            btnSubmit.innerText = "Registrar";
-        }
-    });
-
-    corpoTabela.addEventListener('click', async (e) => {
-        const btnDelete = e.target.closest('.btn-delete');
-        if (btnDelete && confirm("Tem certeza que deseja apagar este gasto?")) {
-            try {
-                await remove(ref(db, `financas/${globalUid}/faturas/${btnDelete.getAttribute('data-mes')}/${btnDelete.getAttribute('data-id')}`));
-            } catch (error) { alert("Erro ao excluir."); }
-        }
-    });
 </script>
 
 </body>
