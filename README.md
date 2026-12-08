@@ -163,5 +163,3 @@ python3 -m http.server 8000
 ```
 
 e acesse `http://localhost:8000`.
-
-> Sempre que alterar um arquivo do app, aumente o número de `VERSAO` no `sw.js` (ex.: `fatura-v2` para `fatura-v3`), senão quem já instalou pode continuar vendo a versão antiga.
