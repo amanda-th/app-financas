@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Chart.js-Visualização-2a9d8f?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js" />
 </p>
 
-Aplicação PWA (Progressive Web App) criada sob medida para substituir planilhas manuais no controle financeiro e no uso consciente do cartão de crédito. 
+Aplicação PWA (Progressive Web App) criada sob medida para substituir planilhas manuais no controle financeiro e no uso consciente do cartão de crédito.
 
 O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos dentro de um teto pré-definido por meio de um cálculo inteligente de ritmo diário (**Pacing**) e recompensando a consistência com ofensivas sem compras.
 
@@ -40,7 +40,7 @@ O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos
     <td width="45%" valign="center">
       <h3>Registro Rápido & Parcelas</h3>
       <p>Botões de <em>Quick Add</em> pensados para comércios de rotina (supermercado, farmácia, etc.) para registrar despesas em menos de 5 segundos.</p>
-      <p>Suporte completo a parcelamentos futuros com distribuição correta nas faturas.</p>
+      <p>Suporte completo a parcelamentos futuros com distribuição correta nas faturas, inclusive para compras feitas nos dias 29, 30 e 31.</p>
     </td>
   </tr>
   <tr>
@@ -63,8 +63,9 @@ O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos
       <em>Sorvete, Peachy Glow, Summer, Ocean Pearl, Fresh e Cozy Earth.</em>
     </td>
   </tr>
+  <tr>
     <td width="55%" valign="center">
-      <h3> Totalmente Personalizável</h3>
+      <h3>Totalmente Personalizável</h3>
       <p>Controle total sobre as variáveis do seu mês: defina tetos de gastos, dia de fechamento do cartão, botões rápidos de despesa e temas visuais.</p>
       <p>Uma central pensada para que a ferramenta se adapte ao seu fluxo, e não o contrário.</p>
     </td>
@@ -82,9 +83,10 @@ O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos
 | Área | Tecnologias / Bibliotecas |
 | :--- | :--- |
 | **Interface** | HTML5, CSS3, JavaScript Vanilla (ES6 Modules) |
-| **Design & UI** | Google Fonts ([Fredoka](https://fonts.google.com/specimen/Fredoka)), Paletas via [Coolors](https://coolors.co/) |
+| **Design & UI** | Google Fonts ([Fredoka](https://fonts.google.com/specimen/Fredoka)), Paletas via [Coolors](https://coolors.co/), ícones [Phosphor](https://phosphoricons.com/) |
 | **Visualização** | Chart.js |
 | **Nuvem & Auth** | Firebase Realtime Database, Firebase Authentication |
+| **PWA** | Web App Manifest, Service Worker (cache do app para abrir offline) |
 | **Versão** | Git & GitHub |
 
 ---
@@ -92,3 +94,73 @@ O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos
 ## Design
 
 O layout foi pensado para ser leve e visualmente confortável, fugindo do visual cinza e denso de planilhas tradicionais. As combinações cromáticas foram estruturadas para manter legibilidade e contraste mesmo na alternância dos 6 temas nativos.
+
+---
+
+## Organização do projeto
+
+Com a ajuda de uma IA (Claude), o código que ficava todo em um único `index.html` foi separado em arquivos por responsabilidade, e alguns bugs foram corrigidos no caminho. O visual e as funcionalidades continuam os mesmos.
+
+**Estrutura antiga**
+
+```
+.
+├── index.html      <- HTML + CSS + todo o JavaScript
+├── manifest.json
+├── sw.js
+├── icon-192.png
+├── icon-512.png
+└── README.md
+```
+
+**Estrutura atual**
+
+```
+.
+├── index.html      <- só a estrutura da página
+├── style.css       <- visual: temas, layout, componentes
+├── manifest.json
+├── sw.js           <- cache e modo offline
+├── icon-192.png
+├── icon-512.png
+├── README.md
+└── js/
+    ├── app.js      <- lógica da tela (formulários, tabela, gráfico, login)
+    ├── firebase.js <- configuração do Firebase
+    ├── datas.js    <- datas e ciclo da fatura
+    └── csv.js      <- exportar e importar CSV
+```
+
+### Por que mudar
+
+- Mais fácil de manter: cada arquivo faz uma coisa (cor em `style.css`, regra de fechamento em `datas.js`, importação em `csv.js`).
+- `datas.js` e `csv.js` não dependem da tela nem do Firebase, então puderam ser testados isoladamente.
+- Dá um lugar claro para novas funcionalidades entrarem.
+
+### O que foi corrigido junto
+
+- Datas no fuso local (depois das 21h o app achava que já era o dia seguinte).
+- Parcelas nos dias 29, 30 e 31 (31/01 não vira mais 03/03).
+- Descrições não são mais inseridas como HTML (evita código malicioso via CSV).
+- PWA realmente instalável, com cache para abrir offline.
+- Importação de CSV validada, com cada gasto indo para a fatura da própria data.
+- Valores no formato brasileiro (`R$ 45,90`).
+
+### Como foi feito
+
+1. A IA leu o projeto e listou os problemas por prioridade.
+2. O CSS foi movido para `style.css` sem mudar nenhuma regra visual.
+3. O JavaScript foi dividido em quatro módulos dentro de `js/`, e os bugs foram corrigidos já na nova estrutura.
+4. As funções de data e de CSV foram testadas com Node antes da entrega.
+
+### Rodando localmente
+
+O app usa módulos ES6 e service worker, então não abre direto pelo arquivo. Na pasta do projeto:
+
+```bash
+python3 -m http.server 8000
+```
+
+e acesse `http://localhost:8000`.
+
+> Sempre que alterar um arquivo do app, aumente o número de `VERSAO` no `sw.js` (ex.: `fatura-v2` para `fatura-v3`), senão quem já instalou pode continuar vendo a versão antiga.

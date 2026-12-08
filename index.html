@@ -229,7 +229,13 @@
     </div>
 </div>
 
-<script type="module" src="js/app.js"></script>
+<div class="container" id="erroCarga" style="display: none;">
+    <h2>Não foi possível carregar o app</h2>
+    <p>O arquivo <b>js/app.js</b> não carregou. Se você publicou no GitHub Pages, confira se a pasta <b>js/</b> foi enviada ao repositório e está ao lado do <b>index.html</b>. Depois, recarregue a página.</p>
+</div>
+
+<script type="module" src="js/app.js"
+        onerror="document.getElementById('erroCarga').style.display='block'"></script>
 
 <script>
     // Registra o Service Worker: é isso que libera a instalação do PWA e o cache offline
