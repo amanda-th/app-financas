@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanças - Cartão</title>
+    <title>finanças ⋆˚꩜｡</title>
 
     <!-- PWA -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#feeac7">
+    <meta name="theme-color" content="#fdebd3">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
@@ -24,102 +24,103 @@
 
 <div id="configModal" class="modal-overlay">
     <div class="modal-content">
-        <h3 id="modalTitle">Configurações</h3>
-        <p id="modalSubtitle">Ajuste suas preferências e metas.</p>
+        <h3 id="modalTitle">configurações ⋆˚꩜｡</h3>
+        <p id="modalSubtitle">ajuste suas preferências e metas ♡</p>
 
         <form id="configForm">
             <div class="form-group">
-                <label for="configLimite">Meta de Gastos do Ciclo (R$)</label>
+                <label for="configLimite">meta de gastos do ciclo (r$) ✧</label>
                 <input type="number" id="configLimite" step="0.01" min="0.01" required>
             </div>
 
             <div class="form-group">
-                <label for="configDia">Que dia você quer resetar esse ciclo? (1 a 31)</label>
+                <label for="configDia">que dia você quer virar o ciclo? (1 a 31) ⋆</label>
                 <input type="number" id="configDia" min="1" max="31" required>
             </div>
 
             <div class="form-group">
-                <label for="configTema">Paleta de Cores</label>
+                <label for="configTema">paleta de cores ˖ ࣪</label>
                 <select id="configTema">
-                    <option value="">Sorvete</option>
-                    <option value="theme-peachy-glow">Peachy Glow</option>
-                    <option value="theme-summer-dream">Summer Dream</option>
-                    <option value="theme-ocean-pearl">Ocean Pearl</option>
-                    <option value="theme-fresh-greens">Fresh Greens</option>
-                    <option value="theme-cozy-earth">Cozy Earth</option>
+                    <option value="">sorvete ♡</option>
+                    <option value="theme-peachy-glow">peachy glow ✧</option>
+                    <option value="theme-summer-dream">summer dream ☁</option>
+                    <option value="theme-ocean-pearl">ocean pearl ˚₊</option>
+                    <option value="theme-fresh-greens">fresh greens ❀</option>
+                    <option value="theme-cozy-earth">cozy earth ☾</option>
                 </select>
             </div>
 
-            <hr style="border: 1px solid var(--border-color); margin: 20px 0;">
-            <h4 style="margin-top:0; margin-bottom:10px; color: var(--primary-color);">Acessos Rápidos</h4>
+            <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 20px 0;">
+            <h4 style="margin-top:0; margin-bottom:10px; color: var(--primary-ink);">acessos rápidos ⚡︎ ₊˚</h4>
 
             <div class="shortcut-group">
-                <input type="text" id="shortcut0Name" placeholder="Nome" aria-label="Nome do atalho 1" style="flex: 2;" required>
+                <input type="text" id="shortcut0Name" placeholder="nome" aria-label="Nome do atalho 1" style="flex: 2;" required>
                 <select id="shortcut0Cat" aria-label="Categoria do atalho 1" style="flex: 1;">
-                    <option value="mercado">Mercado</option>
-                    <option value="transporte">Transporte</option>
-                    <option value="alimentacao">Alimentação</option>
-                    <option value="saude">Saúde</option>
-                    <option value="lazer">Lazer</option>
-                    <option value="outros">Outros</option>
+                    <option value="mercado">mercado</option>
+                    <option value="transporte">transporte</option>
+                    <option value="alimentacao">alimentação</option>
+                    <option value="saude">saúde</option>
+                    <option value="lazer">lazer</option>
+                    <option value="outros">outros</option>
                 </select>
             </div>
             <div class="shortcut-group">
-                <input type="text" id="shortcut1Name" placeholder="Nome" aria-label="Nome do atalho 2" style="flex: 2;" required>
+                <input type="text" id="shortcut1Name" placeholder="nome" aria-label="Nome do atalho 2" style="flex: 2;" required>
                 <select id="shortcut1Cat" aria-label="Categoria do atalho 2" style="flex: 1;">
-                    <option value="mercado">Mercado</option>
-                    <option value="transporte">Transporte</option>
-                    <option value="alimentacao">Alimentação</option>
-                    <option value="saude">Saúde</option>
-                    <option value="lazer">Lazer</option>
-                    <option value="outros">Outros</option>
+                    <option value="mercado">mercado</option>
+                    <option value="transporte">transporte</option>
+                    <option value="alimentacao">alimentação</option>
+                    <option value="saude">saúde</option>
+                    <option value="lazer">lazer</option>
+                    <option value="outros">outros</option>
                 </select>
             </div>
             <div class="shortcut-group">
-                <input type="text" id="shortcut2Name" placeholder="Nome" aria-label="Nome do atalho 3" style="flex: 2;" required>
+                <input type="text" id="shortcut2Name" placeholder="nome" aria-label="Nome do atalho 3" style="flex: 2;" required>
                 <select id="shortcut2Cat" aria-label="Categoria do atalho 3" style="flex: 1;">
-                    <option value="mercado">Mercado</option>
-                    <option value="transporte">Transporte</option>
-                    <option value="alimentacao">Alimentação</option>
-                    <option value="saude">Saúde</option>
-                    <option value="lazer">Lazer</option>
-                    <option value="outros">Outros</option>
+                    <option value="mercado">mercado</option>
+                    <option value="transporte">transporte</option>
+                    <option value="alimentacao">alimentação</option>
+                    <option value="saude">saúde</option>
+                    <option value="lazer">lazer</option>
+                    <option value="outros">outros</option>
                 </select>
             </div>
 
-            <button type="submit" style="margin-bottom: 20px;">Salvar Preferências</button>
+            <button type="submit" style="margin-bottom: 20px;">salvar preferências ♡</button>
 
             <!-- ZONA DE PERIGO -->
-            <hr style="border: 1px solid var(--border-color); margin: 0 0 20px 0;">
-            <h4 style="margin-top:0; margin-bottom:10px; color: #cf6679;">Zona de Perigo</h4>
+            <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 0 0 20px 0;">
+            <h4 style="margin-top:0; margin-bottom:10px; color: #cf6679;">zona de perigo (⊙_⊙;)</h4>
 
             <button type="button" id="btnResetMonth">
-                <i class="ph ph-warning-circle" style="font-size: 1.2em;"></i> Apagar gastos de <span id="spanMesReset" style="margin-left:4px;">...</span>
+                <i class="ph ph-warning-circle" style="font-size: 1.2em;"></i> apagar gastos de <span id="spanMesReset" style="margin-left:4px;">...</span>
             </button>
 
-            <button type="button" id="btnCloseModal" class="btn-quick" style="width: 100%; border: none; text-align: center; justify-content: center;">Cancelar / Fechar</button>
+            <button type="button" id="btnCloseModal" class="btn-quick" style="width: 100%; border: none; text-align: center; justify-content: center;">cancelar / fechar</button>
         </form>
     </div>
 </div>
 
 <!-- Os dois começam ocultos; o app mostra o certo assim que souber se há login -->
 <div class="container" id="loginContainer" style="display: none;">
-    <h2>Login</h2>
+    <h2>oi de novo ⋆˚꩜｡</h2>
+    <p style="margin-top:-6px; margin-bottom:16px; opacity:.8;">entra aqui pra ver sua fatura (˶ᵔ ᵕ ᵔ˶)</p>
     <form id="loginForm">
-        <input type="email" id="email" placeholder="Seu e-mail" aria-label="E-mail" autocomplete="username" required style="margin-bottom: 10px;">
-        <input type="password" id="senha" placeholder="Sua senha" aria-label="Senha" autocomplete="current-password" required style="margin-bottom: 10px;">
-        <button type="submit">Entrar</button>
+        <input type="email" id="email" placeholder="seu e-mail" aria-label="E-mail" autocomplete="username" required style="margin-bottom: 10px;">
+        <input type="password" id="senha" placeholder="sua senha" aria-label="Senha" autocomplete="current-password" required style="margin-bottom: 10px;">
+        <button type="submit">entrar ♡</button>
     </form>
 </div>
 
 <div class="container" id="appContainer" style="display: none;">
 
     <div class="header-tools">
-        <h2 style="margin: 0;">Finanças</h2>
-        <button id="btnSettings" class="btn-icon" title="Configurações" aria-label="Abrir configurações"><i class="ph ph-gear-six"></i></button>
+        <h2 style="margin: 0;">finanças ⋆˚࿔</h2>
+        <button id="btnSettings" class="btn-icon" title="configurações" aria-label="abrir configurações"><i class="ph ph-gear-six"></i></button>
     </div>
 
-    <h3 style="font-size: 1.1em; color: var(--primary-color); margin-bottom: 8px; margin-top: 0;">Registrar Gasto</h3>
+    <h3 style="font-size: 1.1em; color: var(--primary-ink); margin-bottom: 8px; margin-top: 0;">registrar gasto ˖ ࣪⊹</h3>
 
     <div class="quick-add-container" id="containerAtalhos">
         <!-- Preenchido via JS -->
@@ -127,59 +128,59 @@
 
     <form id="financeForm" style="margin-bottom: 24px;">
         <div class="form-group">
-            <label for="valor">Valor (R$)</label>
-            <input type="number" id="valor" step="0.01" placeholder="Ex: 45.90" required>
+            <label for="valor">valor (r$)</label>
+            <input type="number" id="valor" step="0.01" placeholder="ex: 45.90" required>
         </div>
 
         <div class="form-group">
-            <label for="local">Local / Descrição</label>
-            <input type="text" id="local" placeholder="Ex: Mercado" required>
+            <label for="local">local / descrição</label>
+            <input type="text" id="local" placeholder="ex: mercado" required>
         </div>
 
         <div class="form-group">
-            <label for="dataGasto">Data da Compra</label>
+            <label for="dataGasto">data da compra</label>
             <input type="date" id="dataGasto" required>
         </div>
 
         <div class="form-group">
-            <label for="categoria">Categoria</label>
+            <label for="categoria">categoria</label>
             <select id="categoria" required>
-                <option value="mercado">Mercado</option>
-                <option value="transporte">Transporte</option>
-                <option value="alimentacao">Alimentação fora</option>
-                <option value="saude">Saúde/Beleza</option>
-                <option value="lazer">Lazer / Assinaturas</option>
-                <option value="outros">Outros</option>
+                <option value="mercado">mercado</option>
+                <option value="transporte">transporte</option>
+                <option value="alimentacao">alimentação fora</option>
+                <option value="saude">saúde/beleza</option>
+                <option value="lazer">lazer / assinaturas</option>
+                <option value="outros">outros</option>
             </select>
         </div>
 
         <div class="form-group">
             <label class="checkbox-group">
                 <input type="checkbox" id="isParcelado">
-                Compra parcelada?
+                compra parcelada? ₍ᐢ•ﻌ•ᐢ₎
             </label>
 
             <div class="parcelas-container" id="parcelasDiv">
                 <div style="flex: 1;">
-                    <label for="parcelaAtual">Parcela atual</label>
+                    <label for="parcelaAtual">parcela atual</label>
                     <input type="number" id="parcelaAtual" min="1" value="1">
                 </div>
                 <div style="flex: 1;">
-                    <label for="parcelaTotal">De quantas?</label>
+                    <label for="parcelaTotal">de quantas?</label>
                     <input type="number" id="parcelaTotal" min="2" value="2">
                 </div>
             </div>
         </div>
 
-        <button type="submit">Registrar</button>
+        <button type="submit">registrar ⋆｡˚</button>
     </form>
 
-    <hr style="border: 1px solid var(--border-color); margin-bottom: 24px;">
+    <hr style="border: 0; border-top: 1px solid var(--line-color); margin-bottom: 24px;">
 
     <div class="dashboard">
         <div class="progress-text">
             <div class="bloco-fatura">
-                <span>Fatura:</span>
+                <span>fatura ✧</span>
                 <input type="month" id="filtroMes" class="input-mes" aria-label="Mês da fatura">
             </div>
             <span id="valorTotal" class="valor-total">R$ 0,00 / R$ 0,00</span>
@@ -190,36 +191,39 @@
     </div>
 
     <div class="chart-container" id="chartContainer">
-        <canvas id="meuGrafico" aria-label="Gráfico de gastos por categoria" role="img"></canvas>
+        <h3 class="chart-title">gastos por categoria ⋆˚࿔</h3>
+        <div class="chart-wrap">
+            <canvas id="meuGrafico" aria-label="gráfico de gastos por categoria" role="img"></canvas>
+        </div>
     </div>
 
     <div class="ai-feedback" id="aiFeedback">
-        Carregando análise...
+        carregando a análise ( ˶ˆ ᗜ ˆ˵ )
     </div>
 
     <div class="historico-container">
         <div class="historico-header">
-            <h3>Histórico deste ciclo</h3>
+            <h3>histórico deste ciclo ⋆˚࿔</h3>
 
             <div style="display: flex; gap: 8px;">
                 <input type="file" id="inputImportCSV" accept=".csv,text/csv" style="display: none;">
 
                 <button type="button" id="btnImportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
-                    <i class="ph ph-upload-simple"></i> Importar
+                    <i class="ph ph-upload-simple"></i> importar
                 </button>
 
                 <button type="button" id="btnExportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
-                    <i class="ph ph-download-simple"></i> Exportar
+                    <i class="ph ph-download-simple"></i> exportar
                 </button>
             </div>
         </div>
         <table>
             <thead>
                 <tr>
-                    <th>Data</th>
-                    <th>Local / Categoria</th>
-                    <th style="text-align: right;">Valor</th>
-                    <th><span style="position:absolute;left:-9999px;">Ações</span></th>
+                    <th>data</th>
+                    <th>local / categoria</th>
+                    <th style="text-align: right;">valor</th>
+                    <th><span style="position:absolute;left:-9999px;">ações</span></th>
                 </tr>
             </thead>
             <tbody id="corpoTabela">
@@ -230,8 +234,8 @@
 </div>
 
 <div class="container" id="erroCarga" style="display: none;">
-    <h2>Não foi possível carregar o app</h2>
-    <p>O arquivo <b>js/app.js</b> não carregou. Se você publicou no GitHub Pages, confira se a pasta <b>js/</b> foi enviada ao repositório e está ao lado do <b>index.html</b>. Depois, recarregue a página.</p>
+    <h2>não consegui carregar o app (｡•́︿•̀｡)</h2>
+    <p>o arquivo <b>js/app.js</b> não carregou. se você publicou no github pages, confira se a pasta <b>js/</b> foi enviada ao repositório e está ao lado do <b>index.html</b>. depois, recarregue a página.</p>
 </div>
 
 <script type="module" src="js/app.js"

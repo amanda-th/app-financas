@@ -1,9 +1,10 @@
 // Service Worker: permite instalar o app e abrir a interface mesmo sem internet.
 // Os DADOS continuam vindo do Firebase (precisam de conexão); aqui só ficam em cache
 // os arquivos do app e as bibliotecas.
+//
+// IMPORTANTE: ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
 
-// ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
-const VERSAO = 'fatura-v3';
+const VERSAO = 'fatura-v5';
 
 const ARQUIVOS_DO_APP = [
     './',
@@ -13,6 +14,7 @@ const ARQUIVOS_DO_APP = [
     'js/app.js',
     'js/datas.js',
     'js/csv.js',
+    'js/grafico.js',
     'js/firebase.js',
     'icon-192.png',
     'icon-512.png'

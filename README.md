@@ -59,8 +59,8 @@ O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos
     </td>
     <td width="50%" valign="center">
       <h3>Temas</h3>
-      <p>Interface personalizável com 6 paletas de cores prontas que modificam componentes, contrastes e os gráficos em tempo real:</p>
-      <em>Sorvete, Peachy Glow, Summer, Ocean Pearl, Fresh e Cozy Earth.</em>
+      <p>Interface clara e suave, com 6 paletas de contraste conferido que mudam componentes e gráfico em tempo real, e textos em minúsculas com kaomojis e símbolos fofos:</p>
+      <em>sorvete, peachy glow, summer dream, ocean pearl, fresh greens e cozy earth.</em>
     </td>
   </tr>
   <tr>
@@ -128,6 +128,7 @@ Com a ajuda de uma IA (Claude), o código que ficava todo em um único `index.ht
     ├── app.js      <- lógica da tela (formulários, tabela, gráfico, login)
     ├── firebase.js <- configuração do Firebase
     ├── datas.js    <- datas e ciclo da fatura
+    ├── grafico.js  <- gráfico de rosca (cores e estilo do tema)
     └── csv.js      <- exportar e importar CSV
 ```
 
@@ -150,7 +151,7 @@ Com a ajuda de uma IA (Claude), o código que ficava todo em um único `index.ht
 
 1. A IA leu o projeto e listou os problemas por prioridade.
 2. O CSS foi movido para `style.css` sem mudar nenhuma regra visual.
-3. O JavaScript foi dividido em quatro módulos dentro de `js/`, e os bugs foram corrigidos já na nova estrutura.
+3. O JavaScript foi dividido em módulos dentro de `js/`, e os bugs foram corrigidos já na nova estrutura.
 4. As funções de data e de CSV foram testadas com Node antes da entrega.
 
 ### Rodando localmente
