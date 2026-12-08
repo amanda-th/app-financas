@@ -3,7 +3,7 @@
 // os arquivos do app e as bibliotecas.
 
 // ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
-const VERSAO = 'fatura-v2';
+const VERSAO = 'fatura-v3';
 
 const ARQUIVOS_DO_APP = [
     './',
@@ -14,8 +14,8 @@ const ARQUIVOS_DO_APP = [
     'js/datas.js',
     'js/csv.js',
     'js/firebase.js',
-    'img/icon-192.png',
-    'img/icon-512.png'
+    'icon-192.png',
+    'icon-512.png'
 ];
 
 // Bibliotecas externas: servidas do cache e atualizadas em segundo plano
