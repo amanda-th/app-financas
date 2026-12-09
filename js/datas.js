@@ -57,9 +57,8 @@ export function diasEntre(aIso, bIso) {
     return Math.round(ms / 86400000);
 }
 
-// Dias que ainda restam no ciclo, contando hoje e o dia de fechamento
-// (compras feitas no dia do fechamento ainda entram nesta fatura).
-export function diasRestantesNoCiclo(hojeIso, diaFechamento) {
+// Data de fechamento do ciclo que contém hojeIso ("AAAA-MM-DD")
+function fechamentoDoCiclo(hojeIso, diaFechamento) {
     let { ano, mes, dia } = parseData(hojeIso);
     let fechamento = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
     if (dia > fechamento) {
@@ -67,6 +66,23 @@ export function diasRestantesNoCiclo(hojeIso, diaFechamento) {
         if (mes === 13) { mes = 1; ano += 1; }
         fechamento = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
     }
-    const fechamentoIso = `${ano}-${pad2(mes)}-${pad2(fechamento)}`;
-    return diasEntre(hojeIso, fechamentoIso) + 1;
+    return { ano, mes, dia: fechamento, iso: `${ano}-${pad2(mes)}-${pad2(fechamento)}` };
+}
+
+// Dias que ainda restam no ciclo, contando hoje e o dia de fechamento
+// (compras feitas no dia do fechamento ainda entram nesta fatura).
+export function diasRestantesNoCiclo(hojeIso, diaFechamento) {
+    const atual = fechamentoDoCiclo(hojeIso, diaFechamento);
+    return diasEntre(hojeIso, atual.iso) + 1;
+}
+
+// Duração total (em dias) do ciclo atual, do dia seguinte ao fechamento anterior até o fechamento atual
+export function diasNoCiclo(hojeIso, diaFechamento) {
+    const atual = fechamentoDoCiclo(hojeIso, diaFechamento);
+    let anoAnt = atual.ano;
+    let mesAnt = atual.mes - 1;
+    if (mesAnt === 0) { mesAnt = 12; anoAnt -= 1; }
+    const diaAnt = Math.min(diaFechamento, ultimoDiaDoMes(anoAnt, mesAnt));
+    const anteriorIso = `${anoAnt}-${pad2(mesAnt)}-${pad2(diaAnt)}`;
+    return diasEntre(anteriorIso, atual.iso);
 }

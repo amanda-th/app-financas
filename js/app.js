@@ -1,7 +1,7 @@
 import { ref, push, set, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { db, auth } from './firebase.js';
-import { hojeLocal, horaLocal, somarMeses, mesDaFatura, diasRestantesNoCiclo, diasEntre } from './datas.js';
+import { hojeLocal, horaLocal, somarMeses, mesDaFatura, diasRestantesNoCiclo, diasNoCiclo, diasEntre } from './datas.js';
 import { gerarCSV, lerCSV } from './csv.js';
 import { NOMES_CAT, desenharGrafico, destruirGrafico } from './grafico.js';
 
@@ -222,15 +222,19 @@ function gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, lista
 
         if (saldoDisponivel > 0 && diasRestantes > 0) {
             const mediaDiaria = saldoDisponivel / diasRestantes;
-            dica += `<br><br><i class="ph-fill ph-hourglass-high"></i> <b>ritmo ideal:</b> faltam ${diasRestantes} dias pra virar a fatura. limite seguro: <b>${brl.format(mediaDiaria)}</b>/dia ⋆˚`;
+            const textoDiasRestantes = diasRestantes === 1 ? 'falta 1 dia' : `faltam ${diasRestantes} dias`;
+            dica += `<br><br><i class="ph-fill ph-hourglass-high"></i> <b>ritmo ideal:</b> ${textoDiasRestantes} pra virar a fatura. limite seguro: <b>${brl.format(mediaDiaria)}</b>/dia ⋆˚`;
 
             // Último gasto que já aconteceu (ignora parcelas com data futura dentro do ciclo)
             const ultimo = listaGastos.find((g) => g.data.split('T')[0] <= hoje);
             if (ultimo) {
                 const diasSemGastar = diasEntre(ultimo.data.split('T')[0], hoje);
                 if (diasSemGastar > 0) {
-                    const valorAcumulado = mediaDiaria * diasSemGastar;
-                    dica += `<br><span class="ofensiva"><i class="ph-fill ph-fire"></i> ${diasSemGastar} dia(s) sem passar o cartão ٩(◕‿◕｡)۶ você pode gastar ${brl.format(valorAcumulado)} hoje!</span>`;
+                    const totalDiasCiclo = diasNoCiclo(hoje, userConfig.diaFechamento);
+                    const cotaDiariaOriginal = userConfig.limite / totalDiasCiclo;
+                    const valorAcumulado = Math.min(cotaDiariaOriginal * diasSemGastar, saldoDisponivel);
+                    const textoDiasSemGastar = diasSemGastar === 1 ? '1 dia' : `${diasSemGastar} dias`;
+                    dica += `<br><span class="ofensiva"><i class="ph-fill ph-fire"></i> ${textoDiasSemGastar} sem passar o cartão ٩(◕‿◕｡)۶ você pode gastar ${brl.format(valorAcumulado)} hoje!</span>`;
                 }
             }
         } else if (saldoDisponivel <= 0) {
