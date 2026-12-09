@@ -208,123 +208,131 @@
     </form>
 </div>
 
-<div class="container" id="appContainer" style="display: none;">
+<div class="container app-container" id="appContainer" style="display: none;">
 
     <div class="header-tools">
         <h2 style="margin: 0;">finanças ⋆˚࿔</h2>
         <button id="btnSettings" class="btn-icon" title="configurações" aria-label="abrir configurações"><i class="ph ph-gear-six"></i></button>
     </div>
 
-    <h3 style="font-size: 1.1em; color: var(--primary-ink); margin-bottom: 8px; margin-top: 0;">registrar gasto ˖ ࣪⊹</h3>
+    <div class="app-layout">
+        <section class="panel-registrar" aria-label="registrar gasto">
+            <h3 style="font-size: 1.1em; color: var(--primary-ink); margin-bottom: 8px; margin-top: 0;">registrar gasto ˖ ࣪⊹</h3>
 
-    <div class="quick-add-container" id="containerAtalhos">
-        <!-- Preenchido via JS -->
-    </div>
-
-    <form id="financeForm" style="margin-bottom: 24px;">
-        <div class="form-group">
-            <label for="valor">valor (r$)</label>
-            <input type="number" id="valor" step="0.01" placeholder="ex: 45.90" required>
-        </div>
-
-        <div class="form-group">
-            <label for="local">local / descrição</label>
-            <input type="text" id="local" placeholder="ex: mercado" required>
-        </div>
-
-        <div class="form-group">
-            <label for="dataGasto">data da compra</label>
-            <input type="date" id="dataGasto" required>
-        </div>
-
-        <div class="form-group">
-            <label for="categoria">categoria</label>
-            <select id="categoria" required>
-                <option value="mercado">mercado</option>
-                <option value="transporte">transporte</option>
-                <option value="alimentacao">alimentação fora</option>
-                <option value="saude">saúde/beleza</option>
-                <option value="lazer">lazer / assinaturas</option>
-                <option value="outros">outros</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label class="checkbox-group">
-                <input type="checkbox" id="isParcelado">
-                compra parcelada? ₍ᐢ•ﻌ•ᐢ₎
-            </label>
-
-            <div class="parcelas-container" id="parcelasDiv">
-                <div style="flex: 1;">
-                    <label for="parcelaAtual">parcela atual</label>
-                    <input type="number" id="parcelaAtual" min="1" value="1">
-                </div>
-                <div style="flex: 1;">
-                    <label for="parcelaTotal">de quantas?</label>
-                    <input type="number" id="parcelaTotal" min="2" value="2">
-                </div>
-            </div>
-        </div>
-
-        <button type="submit">registrar ⋆｡˚</button>
-    </form>
-
-    <hr style="border: 0; border-top: 1px solid var(--line-color); margin-bottom: 24px;">
-
-    <div class="dashboard">
-        <div class="progress-text">
-            <div class="bloco-fatura">
-                <span>fatura ✧</span>
-                <input type="month" id="filtroMes" class="input-mes" aria-label="Mês da fatura">
-            </div>
-            <span id="valorTotal" class="valor-total">R$ 0,00 / R$ 0,00</span>
-        </div>
-        <div class="progress-bg">
-            <div class="progress-fill" id="barraProgresso"></div>
-        </div>
-    </div>
-
-    <div class="chart-container" id="chartContainer">
-        <h3 class="chart-title">gastos por categoria ⋆˚࿔</h3>
-        <div class="chart-wrap">
-            <canvas id="meuGrafico" aria-label="gráfico de gastos por categoria" role="img"></canvas>
-        </div>
-    </div>
-
-    <div class="ai-feedback" id="aiFeedback">
-        carregando a análise ( ˶ˆ ᗜ ˆ˵ )
-    </div>
-
-    <div class="historico-container">
-        <div class="historico-header">
-            <h3>histórico deste ciclo ⋆˚࿔</h3>
-
-            <div style="display: flex; gap: 8px;">
-                <input type="file" id="inputImportCSV" accept=".csv,text/csv" style="display: none;">
-
-                <button type="button" id="btnImportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
-                    <i class="ph ph-upload-simple"></i> importar
-                </button>
-
-                <button type="button" id="btnExportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
-                    <i class="ph ph-download-simple"></i> exportar
-                </button>
-            </div>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>data</th>
-                    <th>local / categoria</th>
-                    <th style="text-align: right;">valor</th>
-                    <th><span style="position:absolute;left:-9999px;">ações</span></th>
-                </tr>
-            </thead>
-            <tbody id="corpoTabela">
+            <div class="quick-add-container" id="containerAtalhos">
                 <!-- Preenchido via JS -->
-            </tbody>
-        </table>
+            </div>
+
+            <form id="financeForm">
+                <div class="form-group">
+                    <label for="valor">valor (r$)</label>
+                    <input type="number" id="valor" step="0.01" placeholder="ex: 45.90" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="local">local / descrição</label>
+                    <input type="text" id="local" placeholder="ex: mercado" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataGasto">data da compra</label>
+                    <input type="date" id="dataGasto" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">categoria</label>
+                    <select id="categoria" required>
+                        <option value="mercado">mercado</option>
+                        <option value="transporte">transporte</option>
+                        <option value="alimentacao">alimentação fora</option>
+                        <option value="saude">saúde/beleza</option>
+                        <option value="lazer">lazer / assinaturas</option>
+                        <option value="outros">outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="isParcelado">
+                        compra parcelada? ₍ᐢ•ﻌ•ᐢ₎
+                    </label>
+
+                    <div class="parcelas-container" id="parcelasDiv">
+                        <div style="flex: 1;">
+                            <label for="parcelaAtual">parcela atual</label>
+                            <input type="number" id="parcelaAtual" min="1" value="1">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="parcelaTotal">de quantas?</label>
+                            <input type="number" id="parcelaTotal" min="2" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">registrar ⋆｡˚</button>
+            </form>
+        </section>
+
+        <hr class="mobile-divider">
+
+        <section class="panel-resumo" aria-label="resumo e histórico">
+            <div class="dashboard">
+                <div class="progress-text">
+                    <div class="bloco-fatura">
+                        <span>fatura ✧</span>
+                        <input type="month" id="filtroMes" class="input-mes" aria-label="Mês da fatura">
+                    </div>
+                    <span id="valorTotal" class="valor-total">R$ 0,00 / R$ 0,00</span>
+                </div>
+                <div class="progress-bg">
+                    <div class="progress-fill" id="barraProgresso"></div>
+                </div>
+            </div>
+
+            <div class="resumo-insights">
+                <div class="chart-container" id="chartContainer">
+                    <h3 class="chart-title">gastos por categoria ⋆˚࿔</h3>
+                    <div class="chart-wrap">
+                        <canvas id="meuGrafico" aria-label="gráfico de gastos por categoria" role="img"></canvas>
+                    </div>
+                </div>
+
+                <div class="ai-feedback" id="aiFeedback">
+                    carregando a análise ( ˶ˆ ᗜ ˆ˵ )
+                </div>
+            </div>
+
+            <div class="historico-container">
+                <div class="historico-header">
+                    <h3>histórico deste ciclo ⋆˚࿔</h3>
+
+                    <div style="display: flex; gap: 8px;">
+                        <input type="file" id="inputImportCSV" accept=".csv,text/csv" style="display: none;">
+
+                        <button type="button" id="btnImportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
+                            <i class="ph ph-upload-simple"></i> importar
+                        </button>
+
+                        <button type="button" id="btnExportar" class="btn-quick" style="border-color: var(--text-color); color: var(--text-color); margin: 0; padding: 4px 10px;">
+                            <i class="ph ph-download-simple"></i> exportar
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>data</th>
+                            <th>local / categoria</th>
+                            <th style="text-align: right;">valor</th>
+                            <th><span style="position:absolute;left:-9999px;">ações</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela">
+                        <!-- Preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 </div>
 
