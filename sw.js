@@ -4,7 +4,7 @@
 //
 // IMPORTANTE: ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
 
-const VERSAO = 'fatura-v5';
+const VERSAO = 'fatura-v7';
 
 const ARQUIVOS_DO_APP = [
     './',

@@ -20,7 +20,7 @@ const configModal = $('configModal');
 const PADRAO = {
     limite: 800.00,
     diaFechamento: 1,
-    tema: '', // Sorvete
+    tema: '', // Ice cream
     atalhos: [
         { nome: 'Mercado', cat: 'mercado' },
         { nome: 'Transporte', cat: 'transporte' },
@@ -40,6 +40,36 @@ inputDataGasto.value = hojeLocal();
 const mesAtualReal = () => mesDaFatura(hojeLocal(), userConfig.diaFechamento);
 
 // ---------- Configurações ----------
+function aplicarTemaVisual(tema) {
+    document.documentElement.className = tema || '';
+
+    // Cor da barra do navegador/PWA acompanha o tema
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-color').trim().slice(0, 7);
+    const metaTema = document.querySelector('meta[name="theme-color"]');
+    if (metaTema && bg) metaTema.setAttribute('content', bg);
+}
+
+function selecionarTemaNoModal(tema) {
+    const radios = document.querySelectorAll('input[name="configTema"]');
+    let marcou = false;
+    radios.forEach((radio) => {
+        const igual = radio.value === (tema || '');
+        radio.checked = igual;
+        if (igual) marcou = true;
+    });
+    if (!marcou && radios[0]) radios[0].checked = true;
+}
+
+function obterTemaSelecionado() {
+    const marcado = document.querySelector('input[name="configTema"]:checked');
+    return marcado ? marcado.value : '';
+}
+
+function fecharModalConfig() {
+    configModal.classList.remove('active');
+    aplicarTemaVisual(userConfig.tema);
+}
+
 function abrirModalConfig(primeiraVez = false) {
     if (primeiraVez) {
         $('modalTitle').innerText = "mais um ciclo! ⋆˚꩜｡";
@@ -53,7 +83,7 @@ function abrirModalConfig(primeiraVez = false) {
 
     $('configLimite').value = userConfig.limite;
     $('configDia').value = userConfig.diaFechamento;
-    $('configTema').value = userConfig.tema;
+    selecionarTemaNoModal(userConfig.tema);
 
     for (let i = 0; i < 3; i++) {
         const atalho = userConfig.atalhos[i];
@@ -67,10 +97,22 @@ function abrirModalConfig(primeiraVez = false) {
     configModal.classList.add('active');
 }
 
-$('btnCloseModal').addEventListener('click', () => configModal.classList.remove('active'));
+// Pré-visualização ao vivo da paleta escolhida (só salva ao clicar em "salvar preferências")
+$('configTemaGroup').addEventListener('change', (e) => {
+    if (e.target.name === 'configTema') {
+        aplicarTemaVisual(e.target.value);
+    }
+});
+
+$('btnCloseModal').addEventListener('click', fecharModalConfig);
 configModal.addEventListener('click', (e) => {
     if (e.target === configModal && $('btnCloseModal').style.display !== 'none') {
-        configModal.classList.remove('active');
+        fecharModalConfig();
+    }
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && configModal.classList.contains('active') && $('btnCloseModal').style.display !== 'none') {
+        fecharModalConfig();
     }
 });
 $('btnSettings').addEventListener('click', () => abrirModalConfig(false));
@@ -86,7 +128,7 @@ $('configForm').addEventListener('submit', async (e) => {
     const novaConfig = {
         limite,
         diaFechamento,
-        tema: $('configTema').value,
+        tema: obterTemaSelecionado(),
         atalhos: [0, 1, 2].map((i) => ({
             nome: $(`shortcut${i}Name`).value.trim(),
             cat: $(`shortcut${i}Cat`).value
@@ -121,12 +163,7 @@ $('btnResetMonth').addEventListener('click', async () => {
 });
 
 function aplicarConfiguracoesNaTela() {
-    document.documentElement.className = userConfig.tema;
-
-    // Cor da barra do navegador/PWA acompanha o tema
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-color').trim().slice(0, 7);
-    const metaTema = document.querySelector('meta[name="theme-color"]');
-    if (metaTema && bg) metaTema.setAttribute('content', bg);
+    aplicarTemaVisual(userConfig.tema);
 
     // Atalhos montados com DOM (sem innerHTML), para não executar HTML digitado pelo usuário
     const containerAtalhos = $('containerAtalhos');

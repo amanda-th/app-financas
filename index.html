@@ -38,17 +38,112 @@
                 <input type="number" id="configDia" min="1" max="31" required>
             </div>
 
-            <div class="form-group">
-                <label for="configTema">paleta de cores ˖ ࣪</label>
-                <select id="configTema">
-                    <option value="">sorvete ♡</option>
-                    <option value="theme-peachy-glow">peachy glow ✧</option>
-                    <option value="theme-summer-dream">summer dream ☁</option>
-                    <option value="theme-ocean-pearl">ocean pearl ˚₊</option>
-                    <option value="theme-fresh-greens">fresh greens ❀</option>
-                    <option value="theme-cozy-earth">cozy earth ☾</option>
-                </select>
-            </div>
+            <fieldset class="form-group theme-fieldset">
+                <legend>paleta de cores ˖ ࣪</legend>
+                <div class="theme-grid" id="configTemaGroup">
+                    <div class="theme-option">
+                        <input type="radio" name="configTema" id="tema-sorvete" value="" class="visually-hidden">
+                        <label for="tema-sorvete" class="theme-card" data-theme="">
+                            <span class="theme-card-header">
+                                <span class="theme-name">ice cream ♡</span>
+                                <i class="ph-fill ph-check-circle theme-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="theme-swatches" aria-hidden="true">
+                                <span class="swatch swatch-bg"></span>
+                                <span class="swatch swatch-surface"></span>
+                                <span class="swatch swatch-primary"></span>
+                                <span class="swatch swatch-ink"></span>
+                                <span class="swatch swatch-text"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="theme-option">
+                        <input type="radio" name="configTema" id="tema-peachy-glow" value="theme-peachy-glow" class="visually-hidden">
+                        <label for="tema-peachy-glow" class="theme-card" data-theme="theme-peachy-glow">
+                            <span class="theme-card-header">
+                                <span class="theme-name">coral teal ✧</span>
+                                <i class="ph-fill ph-check-circle theme-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="theme-swatches" aria-hidden="true">
+                                <span class="swatch swatch-bg"></span>
+                                <span class="swatch swatch-surface"></span>
+                                <span class="swatch swatch-primary"></span>
+                                <span class="swatch swatch-ink"></span>
+                                <span class="swatch swatch-text"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="theme-option">
+                        <input type="radio" name="configTema" id="tema-summer-dream" value="theme-summer-dream" class="visually-hidden">
+                        <label for="tema-summer-dream" class="theme-card" data-theme="theme-summer-dream">
+                            <span class="theme-card-header">
+                                <span class="theme-name">lavender dream ☁</span>
+                                <i class="ph-fill ph-check-circle theme-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="theme-swatches" aria-hidden="true">
+                                <span class="swatch swatch-bg"></span>
+                                <span class="swatch swatch-surface"></span>
+                                <span class="swatch swatch-primary"></span>
+                                <span class="swatch swatch-ink"></span>
+                                <span class="swatch swatch-text"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="theme-option">
+                        <input type="radio" name="configTema" id="tema-ocean-pearl" value="theme-ocean-pearl" class="visually-hidden">
+                        <label for="tema-ocean-pearl" class="theme-card" data-theme="theme-ocean-pearl">
+                            <span class="theme-card-header">
+                                <span class="theme-name">ocean pearl ˚₊</span>
+                                <i class="ph-fill ph-check-circle theme-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="theme-swatches" aria-hidden="true">
+                                <span class="swatch swatch-bg"></span>
+                                <span class="swatch swatch-surface"></span>
+                                <span class="swatch swatch-primary"></span>
+                                <span class="swatch swatch-ink"></span>
+                                <span class="swatch swatch-text"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="theme-option">
+                        <input type="radio" name="configTema" id="tema-fresh-greens" value="theme-fresh-greens" class="visually-hidden">
+                        <label for="tema-fresh-greens" class="theme-card" data-theme="theme-fresh-greens">
+                            <span class="theme-card-header">
+                                <span class="theme-name">fresh greens ❀</span>
+                                <i class="ph-fill ph-check-circle theme-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="theme-swatches" aria-hidden="true">
+                                <span class="swatch swatch-bg"></span>
+                                <span class="swatch swatch-surface"></span>
+                                <span class="swatch swatch-primary"></span>
+                                <span class="swatch swatch-ink"></span>
+                                <span class="swatch swatch-text"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="theme-option">
+                        <input type="radio" name="configTema" id="tema-cozy-earth" value="theme-cozy-earth" class="visually-hidden">
+                        <label for="tema-cozy-earth" class="theme-card" data-theme="theme-cozy-earth">
+                            <span class="theme-card-header">
+                                <span class="theme-name">cozy earth ☾</span>
+                                <i class="ph-fill ph-check-circle theme-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="theme-swatches" aria-hidden="true">
+                                <span class="swatch swatch-bg"></span>
+                                <span class="swatch swatch-surface"></span>
+                                <span class="swatch swatch-primary"></span>
+                                <span class="swatch swatch-ink"></span>
+                                <span class="swatch swatch-text"></span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
 
             <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 20px 0;">
             <h4 style="margin-top:0; margin-bottom:10px; color: var(--primary-ink);">acessos rápidos ⚡︎ ₊˚</h4>
