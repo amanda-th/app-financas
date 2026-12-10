@@ -36,7 +36,7 @@ Você pode abrir e usar **na hora, sem precisar criar conta**; tudo fica salvo n
     <td width="52%" valign="middle">
       <h3>uso livre + nuvem opcional com google</h3>
       <p>Nenhuma tela bloqueando sua entrada: abra e comece a registrar gastos imediatamente usando o armazenamento local (<code>localStorage</code>).</p>
-      <p>Quer acessar em qualquer celular ou computador? Crie sua conta com <strong>Google</strong> ou <strong>e-mail e senha</strong> — o app migra automaticamente o que você já registrou localmente para sua conta privada no Firebase.</p>
+      <p>Quer acessar em qualquer celular ou computador? Crie sua conta com <strong>Google</strong> ou <strong>e-mail e senha</strong>; o app migra automaticamente o que você já registrou localmente para sua conta privada no Firebase.</p>
     </td>
     <td width="48%" align="center">
       <img src="assets/auth-modal.png" alt="Modal de conta na nuvem com Google e e-mail" width="100%" />
