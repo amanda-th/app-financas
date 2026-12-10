@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/desktop-ice-cream.png" alt="Tela principal do ninho no computador no tema ice cream" width="50%" />
+  <img src="assets/desktop-ice-cream.png" alt="Tela principal do ninho no computador no tema ice cream" width="100%" />
 </p>
 
 ---
@@ -39,12 +39,12 @@ Você pode abrir e usar **na hora, sem precisar criar conta**; tudo fica salvo n
       <p>Quer acessar em qualquer celular ou computador? Crie sua conta com <strong>Google</strong> ou <strong>e-mail e senha</strong> — o app migra automaticamente o que você já registrou localmente para sua conta privada no Firebase.</p>
     </td>
     <td width="48%" align="center">
-      <img src="assets/auth-modal.png" alt="Modal de conta na nuvem com Google e e-mail" width="60%" />
+      <img src="assets/auth-modal.png" alt="Modal de conta na nuvem com Google e e-mail" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="48%" align="center">
-      <img src="assets/config-paletas.png" alt="Modal de configurações com seletor visual de paletas de cores" width="60%" />
+      <img src="assets/config-paletas.png" alt="Modal de configurações com seletor visual de paletas de cores" width="100%" />
     </td>
     <td width="52%" valign="middle">
       <h3>seletor visual de temas com prévia ao vivo</h3>
@@ -86,31 +86,31 @@ O **ninho** vem com **6 temas** pensados para deixar o controle financeiro mais 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/tema-ice-cream.png" alt="Tema ice cream" width="60%" /><br />
+      <img src="assets/tema-ice-cream.png" alt="Tema ice cream" width="100%" /><br />
       <strong>ice cream ♡</strong> <sub>(padrão)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/tema-coral-teal.png" alt="Tema coral teal" width="60%" /><br />
+      <img src="assets/tema-coral-teal.png" alt="Tema coral teal" width="100%" /><br />
       <strong>coral teal ✧</strong>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/tema-lavender-dream.png" alt="Tema lavender dream" width="60%" /><br />
+      <img src="assets/tema-lavender-dream.png" alt="Tema lavender dream" width="100%" /><br />
       <strong>lavender dream ☁</strong>
     </td>
     <td align="center" width="50%">
-      <img src="assets/tema-ocean-pearl.png" alt="Tema ocean pearl" width="60%" /><br />
+      <img src="assets/tema-ocean-pearl.png" alt="Tema ocean pearl" width="100%" /><br />
       <strong>ocean pearl ˚₊</strong>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/tema-fresh-greens.png" alt="Tema fresh greens" width="60%" /><br />
+      <img src="assets/tema-fresh-greens.png" alt="Tema fresh greens" width="100%" /><br />
       <strong>fresh greens ❀</strong>
     </td>
     <td align="center" width="50%">
-      <img src="assets/tema-cozy-earth.png" alt="Tema cozy earth" width="60%" /><br />
+      <img src="assets/tema-cozy-earth.png" alt="Tema cozy earth" width="100%" /><br />
       <strong>cozy earth ☾</strong>
     </td>
   </tr>
