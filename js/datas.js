@@ -36,13 +36,14 @@ export function somarMeses(iso, n) {
     return `${novoAno}-${pad2(novoMes)}-${pad2(novoDia)}`;
 }
 
-// O ciclo é nomeado pelo mês em que a fatura ABRE.
-// Compras até o dia de fechamento (inclusive) caem no ciclo do mês anterior.
-// Se o fechamento for 31 e o mês tiver 30 dias, o fechamento vira o último dia do mês.
+// O ciclo é nomeado pelo mês em que a fatura ABRE (vira).
+// No próprio dia de virada (dia >= virada), já começa o novo ciclo.
+// Ex.: virada dia 9 -> dia 8 ainda é o ciclo anterior; dia 9 já é o ciclo novo.
+// Se a virada for 31 e o mês tiver 30 dias, vira no último dia do mês.
 export function mesDaFatura(iso, diaFechamento) {
     let { ano, mes, dia } = parseData(iso);
-    const fechamento = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
-    if (dia <= fechamento) {
+    const virada = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
+    if (dia < virada) {
         mes -= 1;
         if (mes === 0) { mes = 12; ano -= 1; }
     }
@@ -57,32 +58,36 @@ export function diasEntre(aIso, bIso) {
     return Math.round(ms / 86400000);
 }
 
-// Data de fechamento do ciclo que contém hojeIso ("AAAA-MM-DD")
-function fechamentoDoCiclo(hojeIso, diaFechamento) {
-    let { ano, mes, dia } = parseData(hojeIso);
-    let fechamento = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
-    if (dia > fechamento) {
-        mes += 1;
-        if (mes === 13) { mes = 1; ano += 1; }
-        fechamento = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
+// Datas de início (viradaAtual) e fim exclusivo (proximaVirada) do ciclo que contém hojeIso
+function limitesDoCiclo(hojeIso, diaFechamento) {
+    const { ano, mes, dia } = parseData(hojeIso);
+    const viradaMes = Math.min(diaFechamento, ultimoDiaDoMes(ano, mes));
+
+    let iniAno = ano, iniMes = mes;
+    if (dia < viradaMes) {
+        iniMes -= 1;
+        if (iniMes === 0) { iniMes = 12; iniAno -= 1; }
     }
-    return { ano, mes, dia: fechamento, iso: `${ano}-${pad2(mes)}-${pad2(fechamento)}` };
+    const iniDia = Math.min(diaFechamento, ultimoDiaDoMes(iniAno, iniMes));
+
+    let fimAno = iniAno, fimMes = iniMes + 1;
+    if (fimMes === 13) { fimMes = 1; fimAno += 1; }
+    const fimDia = Math.min(diaFechamento, ultimoDiaDoMes(fimAno, fimMes));
+
+    return {
+        inicioIso: `${iniAno}-${pad2(iniMes)}-${pad2(iniDia)}`,
+        proximaViradaIso: `${fimAno}-${pad2(fimMes)}-${pad2(fimDia)}`
+    };
 }
 
-// Dias que ainda restam no ciclo, contando hoje e o dia de fechamento
-// (compras feitas no dia do fechamento ainda entram nesta fatura).
+// Dias que ainda restam no ciclo atual, contando hoje até a véspera da próxima virada
 export function diasRestantesNoCiclo(hojeIso, diaFechamento) {
-    const atual = fechamentoDoCiclo(hojeIso, diaFechamento);
-    return diasEntre(hojeIso, atual.iso) + 1;
+    const { proximaViradaIso } = limitesDoCiclo(hojeIso, diaFechamento);
+    return diasEntre(hojeIso, proximaViradaIso);
 }
 
-// Duração total (em dias) do ciclo atual, do dia seguinte ao fechamento anterior até o fechamento atual
+// Duração total (em dias) do ciclo atual
 export function diasNoCiclo(hojeIso, diaFechamento) {
-    const atual = fechamentoDoCiclo(hojeIso, diaFechamento);
-    let anoAnt = atual.ano;
-    let mesAnt = atual.mes - 1;
-    if (mesAnt === 0) { mesAnt = 12; anoAnt -= 1; }
-    const diaAnt = Math.min(diaFechamento, ultimoDiaDoMes(anoAnt, mesAnt));
-    const anteriorIso = `${anoAnt}-${pad2(mesAnt)}-${pad2(diaAnt)}`;
-    return diasEntre(anteriorIso, atual.iso);
+    const { inicioIso, proximaViradaIso } = limitesDoCiclo(hojeIso, diaFechamento);
+    return diasEntre(inicioIso, proximaViradaIso);
 }

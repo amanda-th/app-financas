@@ -51,6 +51,7 @@ let globalUid = null;
 let usuarioAtual = null;
 let modoAuth = 'signup'; // 'signup' | 'login'
 let acabouDeLogar = false;
+let usuarioEscolheuMes = false;
 let unsubFatura = null;
 let unsubConfig = null;
 let gastosAtuais = [];
@@ -253,7 +254,8 @@ function gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, lista
     const porcentagemTotal = ((totalGasto / userConfig.limite) * 100).toFixed(0);
     let dica = `consumo: <span class="destaque">${porcentagemTotal}%</span> da meta de ${brl.format(userConfig.limite)} ✧ `;
 
-    if (mesDesejado === mesAtualReal()) {
+    const mesAtual = mesAtualReal();
+    if (mesDesejado === mesAtual) {
         const hoje = hojeLocal();
         const diasRestantes = diasRestantesNoCiclo(hoje, userConfig.diaFechamento);
         const saldoDisponivel = userConfig.limite - totalGasto;
@@ -278,6 +280,8 @@ function gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, lista
         } else if (saldoDisponivel <= 0) {
             dica += `<br><br><i class="ph-fill ph-warning-circle" style="color: var(--danger);"></i> <b>alerta:</b> o limite acabou (╥﹏╥) congela o cartão até o fechamento`;
         }
+    } else if (mesDesejado > mesAtual) {
+        dica += `<br><br><i class="ph-fill ph-calendar-dots"></i> <i>exibindo um próximo ciclo (gastos ou parcelas agendadas) ✧</i>`;
     } else {
         dica += `<br><br><i class="ph-fill ph-clock-counter-clockwise"></i> <i>exibindo o histórico de um ciclo passado ₍ᐢ•ﻌ•ᐢ₎</i>`;
     }
@@ -591,7 +595,7 @@ function iniciarModoLocal() {
     if (!Array.isArray(userConfig.atalhos)) userConfig.atalhos = PADRAO.atalhos;
 
     aplicarConfiguracoesNaTela();
-    if (!filtroMes.value) filtroMes.value = mesAtualReal();
+    if (!usuarioEscolheuMes || !filtroMes.value) filtroMes.value = mesAtualReal();
     carregarDashboard(filtroMes.value);
 }
 
@@ -691,12 +695,13 @@ onAuthStateChanged(auth, async (user) => {
         aplicarConfiguracoesNaTela();
         if (primeiraVez) abrirModalConfig(true);
 
-        if (!filtroMes.value) filtroMes.value = mesAtualReal();
+        if (!usuarioEscolheuMes || !filtroMes.value) filtroMes.value = mesAtualReal();
         carregarDashboard(filtroMes.value);
     });
 });
 
 filtroMes.addEventListener('change', (e) => {
+    usuarioEscolheuMes = Boolean(e.target.value);
     if (!e.target.value) e.target.value = mesAtualReal();
     carregarDashboard(e.target.value);
 });
