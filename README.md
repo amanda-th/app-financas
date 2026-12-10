@@ -1,165 +1,164 @@
-# Gestão Financeira Pessoal
+<p align="center">
+  <img src="icon-192.png" alt="ícone do app ninho" width="100" />
+</p>
+
+<h1 align="center">ninho ⋆˚꩜｡</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Em_Andamento-feeac7?style=flat-square" alt="Status" />
-  <img src="https://img.shields.io/badge/PWA-Pronto_para_Instalar-d88180?style=flat-square&logo=pwa&logoColor=white" alt="PWA" />
-  <img src="https://img.shields.io/badge/License-MIT-724319?style=flat-square" alt="Licença" />
+  <em>seu cantinho acolhedor para cuidar da fatura e dos gastos do mês, sem cara de planilha pesada ♡</em>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-f7b1b0?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Firebase-Realtime_DB-fdf5e6?style=flat-square&logo=firebase&logoColor=white" alt="Firebase" />
-  <img src="https://img.shields.io/badge/Chart.js-Visualização-2a9d8f?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js" />
+  <img src="https://img.shields.io/badge/PWA-pronto%20para%20instalar-f5a9ad?style=flat-square&labelColor=fdebd3&logo=pwa&logoColor=a8374a" alt="PWA" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6%20Modules-efcfb5?style=flat-square&labelColor=fdebd3&logo=javascript&logoColor=5a3418" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Firebase-Auth%20%2B%20RTDB-f5a9ad?style=flat-square&labelColor=fdebd3&logo=firebase&logoColor=a8374a" alt="Firebase" />
+  <img src="https://img.shields.io/badge/Chart.js-gr%C3%A1fico%20din%C3%A2mico-efcfb5?style=flat-square&labelColor=fdebd3&logo=chartdotjs&logoColor=5a3418" alt="Chart.js" />
 </p>
 
-Aplicação PWA (Progressive Web App) criada sob medida para substituir planilhas manuais no controle financeiro e no uso consciente do cartão de crédito.
-
-O app foca em agilidade para registrar despesas do dia a dia, mantendo os gastos dentro de um teto pré-definido por meio de um cálculo inteligente de ritmo diário (**Pacing**) e recompensando a consistência com ofensivas sem compras.
+<p align="center">
+  <img src="assets/desktop-ice-cream.png" alt="Tela principal do ninho no computador no tema ice cream" width="50%" />
+</p>
 
 ---
 
-## Funcionalidades
+## o que é o ninho? ˖ ࣪⊹
 
+O **ninho** é um aplicativo web instalável (**PWA**) pensado para acompanhar a fatura do cartão de crédito de um jeito leve, visual e sem burocracia.
+
+Você pode abrir e usar **na hora, sem precisar criar conta**; tudo fica salvo no seu dispositivo. Quando quiser sincronizar entre celular e computador, basta conectar com **Google** ou **e-mail** e seus dados sobem automaticamente para a nuvem ☁.
+
+---
+
+## funcionalidades ✧
 
 <table>
   <tr>
-    <td width="55%" valign="center">
-      <h3>Ritmo Diário & Ofensiva (Pacing)</h3>
-      <p>Calcula dinamicamente o valor disponível para gastar por dia até o fechamento da fatura, evitando estouros no orçamento no final do mês.</p>
-      <p>Inclui contador de <em>streak</em> (dias sem passar o cartão) para incentivar o consumo consciente.</p>
-      <p>Histórico completo de faturas para consultas retroativas e exportação dos dados do ciclo em <code>.csv</code> com um clique.</p>
+    <td width="52%" valign="middle">
+      <h3>uso livre + nuvem opcional com google</h3>
+      <p>Nenhuma tela bloqueando sua entrada: abra e comece a registrar gastos imediatamente usando o armazenamento local (<code>localStorage</code>).</p>
+      <p>Quer acessar em qualquer celular ou computador? Crie sua conta com <strong>Google</strong> ou <strong>e-mail e senha</strong> — o app migra automaticamente o que você já registrou localmente para sua conta privada no Firebase.</p>
     </td>
-    <td width="45%" align="center">
-      <img src="https://github.com/user-attachments/assets/92402cc9-0577-49a9-b418-65d45b93c4e0" height="360" />
-    </td>
-  </tr>
-  <tr>
-    <td width="55%" align="center">
-      <img src="https://github.com/user-attachments/assets/edee3aa6-27b7-4284-b004-94760972f543" height="360" />
-    </td>
-    <td width="45%" valign="center">
-      <h3>Registro Rápido & Parcelas</h3>
-      <p>Botões de <em>Quick Add</em> pensados para comércios de rotina (supermercado, farmácia, etc.) para registrar despesas em menos de 5 segundos.</p>
-      <p>Suporte completo a parcelamentos futuros com distribuição correta nas faturas, inclusive para compras feitas nos dias 29, 30 e 31.</p>
+    <td width="48%" align="center">
+      <img src="assets/auth-modal.png" alt="Modal de conta na nuvem com Google e e-mail" width="60%" />
     </td>
   </tr>
   <tr>
-    <td width="55%" valign="center">
-      <h3>Dashboard e Análise Visual</h3>
-      <p>Gráficos interativos em rosca que mostram a distribuição de gastos por categoria em tempo real.</p>
-      <p>Visualização clara das maiores fatias do orçamento do ciclo atual.</p>
+    <td width="48%" align="center">
+      <img src="assets/config-paletas.png" alt="Modal de configurações com seletor visual de paletas de cores" width="60%" />
     </td>
-    <td width="45%" align="center">
-      <img src="https://github.com/user-attachments/assets/f77b5137-a2f1-4158-9e0d-87bacb3e3411" height="360" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img width="300" src="https://github.com/user-attachments/assets/ebe5ad26-ecb6-4dfa-9167-9b25cd84309c" />
-    </td>
-    <td width="50%" valign="center">
-      <h3>Temas</h3>
-      <p>Interface clara e suave, com 6 paletas de contraste conferido que mudam componentes e gráfico em tempo real, e textos em minúsculas com kaomojis e símbolos fofos:</p>
-      <em>sorvete, peachy glow, summer dream, ocean pearl, fresh greens e cozy earth.</em>
+    <td width="52%" valign="middle">
+      <h3>seletor visual de temas com prévia ao vivo</h3>
+      <p>Escolha entre <strong>6 paletas suaves</strong> vendo as 5 cores reais de cada tema antes mesmo de salvar.</p>
+      <p>Ao clicar em qualquer cartão, a interface inteira mostra uma <strong>pré-visualização ao vivo</strong> (e volta para o tema anterior se você fechar sem salvar). Todas as combinações foram ajustadas com contraste acessível (WCAG) e mudam também as cores do gráfico e da barra do PWA.</p>
     </td>
   </tr>
   <tr>
-    <td width="55%" valign="center">
-      <h3>Totalmente Personalizável</h3>
-      <p>Controle total sobre as variáveis do seu mês: defina tetos de gastos, dia de fechamento do cartão, botões rápidos de despesa e temas visuais.</p>
-      <p>Uma central pensada para que a ferramenta se adapte ao seu fluxo, e não o contrário.</p>
+    <td width="52%" valign="middle">
+      <h3>ritmo ideal, ofensiva & gráfico por categoria</h3>
+      <p><strong>Ritmo ideal (pacing):</strong> divide o saldo restante da meta pelos dias que faltam até o fechamento da fatura, mostrando um limite seguro por dia.</p>
+      <p><strong>Ofensiva sem gastar:</strong> conta os dias seguidos sem passar o cartão e calcula a cota diária acumulada — sempre travada no saldo real disponível para nunca sugerir gastar além da meta.</p>
+      <p><strong>Gráfico interativo:</strong> rosca do Chart.js por categoria com total centralizado e cores que combinam com o tema ativo.</p>
     </td>
-    <td width="45%" align="center">
-      <img src="https://github.com/user-attachments/assets/d824826d-e5cd-4191-b59c-e96bd3355589" height="360" />
+    <td width="48%" align="center">
+      <img src="assets/mobile-ice-cream.png" alt="Visualização do ninho no celular" height="440" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <h3>agilidade no dia a dia</h3>
+      <ul>
+        <li><strong>Atalhos rápidos personalizáveis:</strong> preencha seus 3 gastos mais frequentes (ex.: mercado, transporte, farmácia) com um toque.</li>
+        <li><strong>Compras parceladas inteligentes:</strong> agenda todas as parcelas futuras nos ciclos certos, inclusive em datas como 29, 30 e 31 (31/01 vira 28/02, nunca 03/03).</li>
+        <li><strong>Importar & exportar CSV:</strong> leve seu histórico em <code>.csv</code> com um clique ou importe faturas antigas distribuindo cada compra no mês correto.</li>
+        <li><strong>Layout responsivo:</strong> compacto e ergonômico no celular, expandido em 2 colunas com painel de lançamento fixo no computador.</li>
+        <li><strong>PWA instalável:</strong> adicione à tela inicial do celular com ícone próprio e cache offline via Service Worker.</li>
+      </ul>
     </td>
   </tr>
 </table>
 
+---
+
+## paletas de cores ˖ ࣪
+
+O **ninho** vem com **6 temas** pensados para deixar o controle financeiro mais leve e agradável:
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/tema-ice-cream.png" alt="Tema ice cream" width="60%" /><br />
+      <strong>ice cream ♡</strong> <sub>(padrão)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/tema-coral-teal.png" alt="Tema coral teal" width="60%" /><br />
+      <strong>coral teal ✧</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/tema-lavender-dream.png" alt="Tema lavender dream" width="60%" /><br />
+      <strong>lavender dream ☁</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/tema-ocean-pearl.png" alt="Tema ocean pearl" width="60%" /><br />
+      <strong>ocean pearl ˚₊</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/tema-fresh-greens.png" alt="Tema fresh greens" width="60%" /><br />
+      <strong>fresh greens ❀</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/tema-cozy-earth.png" alt="Tema cozy earth" width="60%" /><br />
+      <strong>cozy earth ☾</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Tecnologias
+## tecnologias ⋆˚࿔
 
-| Área | Tecnologias / Bibliotecas |
+| área | tecnologias / bibliotecas |
 | :--- | :--- |
-| **Interface** | HTML5, CSS3, JavaScript Vanilla (ES6 Modules) |
-| **Design & UI** | Google Fonts ([Fredoka](https://fonts.google.com/specimen/Fredoka)), Paletas via [Coolors](https://coolors.co/), ícones [Phosphor](https://phosphoricons.com/) |
-| **Visualização** | Chart.js |
-| **Nuvem & Auth** | Firebase Realtime Database, Firebase Authentication |
-| **PWA** | Web App Manifest, Service Worker (cache do app para abrir offline) |
-| **Versão** | Git & GitHub |
+| **interface** | HTML5, CSS3 (Grid, Flexbox, CSS Variables), JavaScript Vanilla (ES6 Modules) |
+| **tipografia & ícones** | [Fredoka](https://fonts.google.com/specimen/Fredoka) (Google Fonts), [Phosphor Icons](https://phosphoricons.com/), paletas via [Coolors](https://coolors.co/) |
+| **visualização** | [Chart.js](https://www.chartjs.org/) |
+| **nuvem & auth** | Firebase Authentication (Google e E-mail/Senha), Firebase Realtime Database (isolamento por `uid`) |
+| **offline & pwa** | `localStorage` (modo livre), Web App Manifest, Service Worker |
 
 ---
 
-## Design
+## organização do projeto ₍ᐢ•ﻌ•ᐢ₎
 
-O layout foi pensado para ser leve e visualmente confortável, fugindo do visual cinza e denso de planilhas tradicionais. As combinações cromáticas foram estruturadas para manter legibilidade e contraste mesmo na alternância dos 6 temas nativos.
-
----
-
-## Organização do projeto
-
-Com a ajuda de uma IA (Claude), o código que ficava todo em um único `index.html` foi separado em arquivos por responsabilidade, e alguns bugs foram corrigidos no caminho. O visual e as funcionalidades continuam os mesmos.
-
-**Estrutura antiga**
-
-```
+```text
 .
-├── index.html      <- HTML + CSS + todo o JavaScript
-├── manifest.json
-├── sw.js
-├── icon-192.png
-├── icon-512.png
-└── README.md
-```
-
-**Estrutura atual**
-
-```
-.
-├── index.html      <- só a estrutura da página
-├── style.css       <- visual: temas, layout, componentes
-├── manifest.json
-├── sw.js           <- cache e modo offline
-├── icon-192.png
-├── icon-512.png
+├── index.html          <- estrutura da interface, modais e seletor de paletas
+├── style.css           <- temas, layout responsivo (mobile/tablet/desktop) e componentes
+├── manifest.json       <- metadados do PWA (nome, cores e ícones)
+├── sw.js               <- Service Worker para instalação e cache offline
+├── icon-192.png        <- ícone do passarinho (192×192)
+├── icon-512.png        <- ícone do passarinho (512×512)
+├── assets/             <- capturas de tela e prévia dos temas para o README
 ├── README.md
 └── js/
-    ├── app.js      <- lógica da tela (formulários, tabela, gráfico, login)
-    ├── firebase.js <- configuração do Firebase
-    ├── datas.js    <- datas e ciclo da fatura
-    ├── grafico.js  <- gráfico de rosca (cores e estilo do tema)
-    └── csv.js      <- exportar e importar CSV
+    ├── app.js          <- fluxo principal, modo livre/nuvem, auth e análise inteligente
+    ├── local.js        <- persistência local (localStorage) para uso sem conta
+    ├── firebase.js     <- inicialização do Firebase Auth e Realtime Database
+    ├── datas.js        <- cálculo de ciclos, fechamento e fuso local
+    ├── grafico.js      <- gráfico de rosca sincronizado com as cores de cada tema
+    └── csv.js          <- importação e exportação em CSV
 ```
 
-### Por que mudar
+---
 
-- Mais fácil de manter: cada arquivo faz uma coisa (cor em `style.css`, regra de fechamento em `datas.js`, importação em `csv.js`).
-- `datas.js` e `csv.js` não dependem da tela nem do Firebase, então puderam ser testados isoladamente.
-- Dá um lugar claro para novas funcionalidades entrarem.
+## rodando localmente ⋆｡˚
 
-### O que foi corrigido junto
-
-- Datas no fuso local (depois das 21h o app achava que já era o dia seguinte).
-- Parcelas nos dias 29, 30 e 31 (31/01 não vira mais 03/03).
-- Descrições não são mais inseridas como HTML (evita código malicioso via CSV).
-- PWA realmente instalável, com cache para abrir offline.
-- Importação de CSV validada, com cada gasto indo para a fatura da própria data.
-- Valores no formato brasileiro (`R$ 45,90`).
-
-### Como foi feito
-
-1. A IA leu o projeto e listou os problemas por prioridade.
-2. O CSS foi movido para `style.css` sem mudar nenhuma regra visual.
-3. O JavaScript foi dividido em módulos dentro de `js/`, e os bugs foram corrigidos já na nova estrutura.
-4. As funções de data e de CSV foram testadas com Node antes da entrega.
-
-### Rodando localmente
-
-O app usa módulos ES6 e service worker, então não abre direto pelo arquivo. Na pasta do projeto:
+Como o app usa módulos ES6 e Service Worker, rode um servidor local na pasta do projeto:
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-e acesse `http://localhost:8000`.
+Depois abra `http://localhost:8000` no navegador ♡
