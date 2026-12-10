@@ -1,20 +1,39 @@
-import { ref, push, set, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-import { signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { ref, push, set, get, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import {
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { db, auth } from './firebase.js';
 import { hojeLocal, horaLocal, somarMeses, mesDaFatura, diasRestantesNoCiclo, diasNoCiclo, diasEntre } from './datas.js';
 import { gerarCSV, lerCSV } from './csv.js';
 import { NOMES_CAT, desenharGrafico, destruirGrafico } from './grafico.js';
+import {
+    gerarIdLocal,
+    lerConfigLocal,
+    salvarConfigLocal,
+    lerFaturasLocal,
+    lerFaturaMesLocal,
+    adicionarGastosLocal,
+    removerGastoLocal,
+    removerMesLocal,
+    contarGastosLocais,
+    temDadosLocais,
+    limparDadosLocais
+} from './local.js';
 
 // ---------- Elementos ----------
 const $ = (id) => document.getElementById(id);
-const appContainer = $('appContainer');
-const loginContainer = $('loginContainer');
 const financeForm = $('financeForm');
 const corpoTabela = $('corpoTabela');
 const filtroMes = $('filtroMes');
 const inputDataGasto = $('dataGasto');
 const chartContainer = $('chartContainer');
 const configModal = $('configModal');
+const authModal = $('authModal');
 
 // ---------- Estado ----------
 const PADRAO = {
@@ -29,6 +48,9 @@ const PADRAO = {
 };
 let userConfig = { ...PADRAO };
 let globalUid = null;
+let usuarioAtual = null;
+let modoAuth = 'signup'; // 'signup' | 'login'
+let acabouDeLogar = false;
 let unsubFatura = null;
 let unsubConfig = null;
 let gastosAtuais = [];
@@ -111,8 +133,12 @@ configModal.addEventListener('click', (e) => {
     }
 });
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && configModal.classList.contains('active') && $('btnCloseModal').style.display !== 'none') {
-        fecharModalConfig();
+    if (e.key === 'Escape') {
+        if (authModal.classList.contains('active')) {
+            fecharModalAuth();
+        } else if (configModal.classList.contains('active') && $('btnCloseModal').style.display !== 'none') {
+            fecharModalConfig();
+        }
     }
 });
 $('btnSettings').addEventListener('click', () => abrirModalConfig(false));
@@ -136,7 +162,14 @@ $('configForm').addEventListener('submit', async (e) => {
     };
 
     try {
-        await set(ref(db, `financas/${globalUid}/config`), novaConfig);
+        if (globalUid) {
+            await set(ref(db, `financas/${globalUid}/config`), novaConfig);
+        } else {
+            salvarConfigLocal(novaConfig);
+            userConfig = { ...PADRAO, ...novaConfig };
+            aplicarConfiguracoesNaTela();
+            carregarDashboard(filtroMes.value || mesAtualReal());
+        }
         configModal.classList.remove('active');
     } catch (erro) {
         alert("ops (｡•́︿•̀｡) não consegui salvar. confere a conexão?");
@@ -152,7 +185,12 @@ $('btnResetMonth').addEventListener('click', async () => {
     const btn = $('btnResetMonth');
     btn.disabled = true;
     try {
-        await remove(ref(db, `financas/${globalUid}/faturas/${mes}`));
+        if (globalUid) {
+            await remove(ref(db, `financas/${globalUid}/faturas/${mes}`));
+        } else {
+            removerMesLocal(mes);
+            carregarDashboard(mes);
+        }
         alert(`pronto, os gastos de ${mes} foram apagados ⋆｡˚`);
         configModal.classList.remove('active');
     } catch (erro) {
@@ -296,51 +334,58 @@ function criarLinhaGasto(gasto, mes) {
     return tr;
 }
 
+function renderizarDashboard(dados, mesDesejado) {
+    const dadosCategorias = { mercado: 0, transporte: 0, alimentacao: 0, saude: 0, lazer: 0, outros: 0 };
+    let totalGasto = 0;
+
+    gastosAtuais = dados
+        ? Object.keys(dados)
+            .map((key) => ({ id: key, ...dados[key] }))
+            .filter((g) => typeof g.data === 'string')
+            .sort((a, b) => (b.data < a.data ? -1 : b.data > a.data ? 1 : 0))
+        : [];
+
+    corpoTabela.replaceChildren();
+
+    if (gastosAtuais.length) {
+        for (const gasto of gastosAtuais) {
+            const valor = Number(gasto.valor) || 0;
+            totalGasto += valor;
+            const cat = dadosCategorias[gasto.categoria] !== undefined ? gasto.categoria : 'outros';
+            dadosCategorias[cat] += valor;
+            corpoTabela.appendChild(criarLinhaGasto(gasto, mesDesejado));
+        }
+    } else {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 4;
+        td.style.cssText = 'text-align: center; padding: 20px; opacity: 0.6;';
+        td.textContent = 'nenhum gasto por aqui ₍ᐢ•ﻌ•ᐢ₎ ⋆˚';
+        tr.appendChild(td);
+        corpoTabela.appendChild(tr);
+    }
+
+    const porcentagem = Math.min((totalGasto / userConfig.limite) * 100, 100);
+    $('valorTotal').textContent = `${brl.format(totalGasto)} / ${brl.format(userConfig.limite)}`;
+    const barra = $('barraProgresso');
+    barra.style.width = `${porcentagem}%`;
+    barra.style.backgroundColor = porcentagem >= 100 ? 'var(--danger)' : 'var(--primary-color)';
+
+    gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, gastosAtuais);
+}
+
 function carregarDashboard(mesDesejado) {
     if (unsubFatura) { unsubFatura(); unsubFatura = null; }
     // Sem mês válido o caminho apontaria para TODAS as faturas
-    if (!mesDesejado || !globalUid) return;
+    if (!mesDesejado) return;
 
-    unsubFatura = onValue(ref(db, `financas/${globalUid}/faturas/${mesDesejado}`), (snapshot) => {
-        const dados = snapshot.val();
-        const dadosCategorias = { mercado: 0, transporte: 0, alimentacao: 0, saude: 0, lazer: 0, outros: 0 };
-        let totalGasto = 0;
-
-        gastosAtuais = dados
-            ? Object.keys(dados)
-                .map((key) => ({ id: key, ...dados[key] }))
-                .filter((g) => typeof g.data === 'string')
-                .sort((a, b) => (b.data < a.data ? -1 : b.data > a.data ? 1 : 0))
-            : [];
-
-        corpoTabela.replaceChildren();
-
-        if (gastosAtuais.length) {
-            for (const gasto of gastosAtuais) {
-                const valor = Number(gasto.valor) || 0;
-                totalGasto += valor;
-                const cat = dadosCategorias[gasto.categoria] !== undefined ? gasto.categoria : 'outros';
-                dadosCategorias[cat] += valor;
-                corpoTabela.appendChild(criarLinhaGasto(gasto, mesDesejado));
-            }
-        } else {
-            const tr = document.createElement('tr');
-            const td = document.createElement('td');
-            td.colSpan = 4;
-            td.style.cssText = 'text-align: center; padding: 20px; opacity: 0.6;';
-            td.textContent = 'nenhum gasto por aqui ₍ᐢ•ﻌ•ᐢ₎ ⋆˚';
-            tr.appendChild(td);
-            corpoTabela.appendChild(tr);
-        }
-
-        const porcentagem = Math.min((totalGasto / userConfig.limite) * 100, 100);
-        $('valorTotal').textContent = `${brl.format(totalGasto)} / ${brl.format(userConfig.limite)}`;
-        const barra = $('barraProgresso');
-        barra.style.width = `${porcentagem}%`;
-        barra.style.backgroundColor = porcentagem >= 100 ? 'var(--danger)' : 'var(--primary-color)';
-
-        gerarAnaliseInteligente(dadosCategorias, totalGasto, mesDesejado, gastosAtuais);
-    });
+    if (globalUid) {
+        unsubFatura = onValue(ref(db, `financas/${globalUid}/faturas/${mesDesejado}`), (snapshot) => {
+            renderizarDashboard(snapshot.val(), mesDesejado);
+        });
+    } else {
+        renderizarDashboard(lerFaturaMesLocal(mesDesejado), mesDesejado);
+    }
 }
 
 // ---------- Exportar / Importar ----------
@@ -378,7 +423,9 @@ inputImportCSV.addEventListener('change', (e) => {
             const meses = new Set();
             for (const gasto of gastos) {
                 const mes = mesDaFatura(gasto.data, userConfig.diaFechamento);
-                const chave = push(ref(db, `financas/${globalUid}/faturas/${mes}`)).key;
+                const chave = globalUid
+                    ? push(ref(db, `financas/${globalUid}/faturas/${mes}`)).key
+                    : gerarIdLocal();
                 updates[`${mes}/${chave}`] = gasto;
                 meses.add(mes);
             }
@@ -388,7 +435,12 @@ inputImportCSV.addEventListener('change', (e) => {
             if (!confirm(`quer importar ${gastos.length} gasto(s) ${destino}? ✧${aviso}`)) return;
 
             // Uma única escrita: ou salva tudo, ou nada
-            await update(ref(db, `financas/${globalUid}/faturas`), updates);
+            if (globalUid) {
+                await update(ref(db, `financas/${globalUid}/faturas`), updates);
+            } else {
+                adicionarGastosLocal(updates);
+                carregarDashboard(filtroMes.value || mesAtualReal());
+            }
             alert(`${gastos.length} gasto(s) importado(s) ⋆｡˚ (˶ᵔ ᵕ ᵔ˶)`);
         } catch (erro) {
             alert("ops (｡•́︿•̀｡) erro ao importar. confere o arquivo e a conexão?");
@@ -399,21 +451,237 @@ inputImportCSV.addEventListener('change', (e) => {
     reader.readAsText(file);
 });
 
-// ---------- Login / sessão ----------
-onAuthStateChanged(auth, (user) => {
+// ---------- Conta / nuvem (opcional) ----------
+function mostrarErroAuth(msg) {
+    const el = $('authError');
+    if (!msg) {
+        el.hidden = true;
+        el.textContent = '';
+    } else {
+        el.hidden = false;
+        el.textContent = msg;
+    }
+}
+
+function traduzirErroAuth(erro) {
+    const codigo = erro?.code || '';
+    if (codigo === 'auth/email-already-in-use') return 'esse e-mail já tem conta. tenta na aba "já tenho conta" ♡';
+    if (codigo === 'auth/weak-password') return 'a senha precisa ter pelo menos 6 caracteres';
+    if (codigo === 'auth/invalid-email') return 'confere se o e-mail foi digitado direitinho';
+    if (codigo === 'auth/invalid-credential' || codigo === 'auth/wrong-password' || codigo === 'auth/user-not-found') {
+        return 'e-mail ou senha incorretos (｡•́︿•̀｡)';
+    }
+    if (codigo === 'auth/popup-closed-by-user' || codigo === 'auth/cancelled-popup-request') {
+        return '';
+    }
+    if (codigo === 'auth/operation-not-allowed') {
+        return 'o login com google ainda precisa ser ativado no console do firebase';
+    }
+    if (codigo === 'auth/unauthorized-domain') {
+        return 'este domínio ainda não está autorizado no firebase auth';
+    }
+    return 'ops (｡•́︿•̀｡) não consegui conectar agora. confere sua internet?';
+}
+
+function definirModoAuth(modo) {
+    modoAuth = modo;
+    const criando = modo === 'signup';
+    $('tabSignup').classList.toggle('active', criando);
+    $('tabSignup').setAttribute('aria-selected', String(criando));
+    $('tabLogin').classList.toggle('active', !criando);
+    $('tabLogin').setAttribute('aria-selected', String(!criando));
+    $('authSenha').setAttribute('autocomplete', criando ? 'new-password' : 'current-password');
+    $('authSenha').placeholder = criando ? 'mínimo 6 caracteres' : 'sua senha';
+    $('btnAuthSubmit').textContent = criando ? 'criar conta ♡' : 'entrar ♡';
+    mostrarErroAuth('');
+}
+
+function abrirModalAuth(modo = 'signup') {
+    definirModoAuth(modo);
+    $('authForm').reset();
+    mostrarErroAuth('');
+    authModal.classList.add('active');
+}
+
+function fecharModalAuth() {
+    authModal.classList.remove('active');
+    mostrarErroAuth('');
+}
+
+function atualizarUIAccount(user) {
+    const logado = Boolean(user);
+    $('cloudBanner').hidden = logado;
+
+    const btnHeader = $('btnHeaderAuth');
+    const iconeHeader = btnHeader.querySelector('i');
+    btnHeader.classList.toggle('is-cloud', logado);
+    if (logado) {
+        const primeiroNome = user.displayName ? user.displayName.trim().split(/\s+/)[0] : '';
+        iconeHeader.className = 'ph-fill ph-cloud-check';
+        $('headerAuthLabel').textContent = primeiroNome || 'na nuvem';
+        btnHeader.title = `conectado como ${user.email || user.displayName || 'usuário'}`;
+
+        $('configAccountIcon').className = 'ph-fill ph-cloud-check';
+        $('configAccountText').textContent = `nuvem ativa: ${user.email || user.displayName || 'sua conta'}`;
+        $('btnConfigAuth').hidden = true;
+        $('btnLogout').hidden = false;
+    } else {
+        iconeHeader.className = 'ph ph-cloud-arrow-up';
+        $('headerAuthLabel').textContent = 'entrar';
+        btnHeader.title = 'criar conta ou entrar para salvar na nuvem';
+
+        $('configAccountIcon').className = 'ph-fill ph-device-mobile';
+        $('configAccountText').textContent = 'salvando apenas neste dispositivo';
+        $('btnConfigAuth').hidden = false;
+        $('btnLogout').hidden = true;
+    }
+}
+
+async function migrarDadosLocaisParaNuvem(uid) {
+    if (!temDadosLocais()) return;
+    const localConfig = lerConfigLocal();
+    const localFaturas = lerFaturasLocal();
+    const qtdGastos = contarGastosLocais();
+
+    try {
+        const snap = await get(ref(db, `financas/${uid}`));
+        if (!snap.exists()) {
+            // Conta nova na nuvem: leva direto tudo o que a pessoa já configurou e registrou
+            const payload = {
+                config: localConfig ? { ...PADRAO, ...localConfig } : { ...PADRAO }
+            };
+            if (qtdGastos > 0) payload.faturas = localFaturas;
+            await set(ref(db, `financas/${uid}`), payload);
+            limparDadosLocais();
+            return;
+        }
+
+        // Conta já existente na nuvem: só pergunta se houver gastos locais para mesclar
+        if (qtdGastos > 0 && acabouDeLogar) {
+            const querJuntar = confirm(
+                `você tem ${qtdGastos} gasto(s) salvos neste dispositivo. quer enviar eles para a sua conta na nuvem? ☁`
+            );
+            if (querJuntar) {
+                const updates = {};
+                for (const [mes, itens] of Object.entries(localFaturas)) {
+                    if (!itens || typeof itens !== 'object') continue;
+                    for (const gasto of Object.values(itens)) {
+                        const chave = push(ref(db, `financas/${uid}/faturas/${mes}`)).key;
+                        updates[`${mes}/${chave}`] = gasto;
+                    }
+                }
+                if (Object.keys(updates).length) {
+                    await update(ref(db, `financas/${uid}/faturas`), updates);
+                }
+                limparDadosLocais();
+            }
+        }
+    } catch (erro) {
+        console.warn('Não foi possível migrar dados locais:', erro);
+    }
+}
+
+function iniciarModoLocal() {
+    globalUid = null;
+    usuarioAtual = null;
+    atualizarUIAccount(null);
+
+    const localConfig = lerConfigLocal();
+    userConfig = localConfig ? { ...PADRAO, ...localConfig } : { ...PADRAO };
+    if (!Array.isArray(userConfig.atalhos)) userConfig.atalhos = PADRAO.atalhos;
+
+    aplicarConfiguracoesNaTela();
+    if (!filtroMes.value) filtroMes.value = mesAtualReal();
+    carregarDashboard(filtroMes.value);
+}
+
+$('tabSignup').addEventListener('click', () => definirModoAuth('signup'));
+$('tabLogin').addEventListener('click', () => definirModoAuth('login'));
+$('btnBannerAuth').addEventListener('click', () => abrirModalAuth('signup'));
+$('btnHeaderAuth').addEventListener('click', () => {
+    if (usuarioAtual) abrirModalConfig(false);
+    else abrirModalAuth('signup');
+});
+$('btnConfigAuth').addEventListener('click', () => {
+    fecharModalConfig();
+    abrirModalAuth('signup');
+});
+$('btnCloseAuthModal').addEventListener('click', fecharModalAuth);
+authModal.addEventListener('click', (e) => {
+    if (e.target === authModal) fecharModalAuth();
+});
+
+$('btnGoogleAuth').addEventListener('click', async () => {
+    const btn = $('btnGoogleAuth');
+    btn.disabled = true;
+    mostrarErroAuth('');
+    try {
+        acabouDeLogar = true;
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+        fecharModalAuth();
+    } catch (erro) {
+        acabouDeLogar = false;
+        const msg = traduzirErroAuth(erro);
+        if (msg) mostrarErroAuth(msg);
+    } finally {
+        btn.disabled = false;
+    }
+});
+
+$('authForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('btnAuthSubmit');
+    const email = $('authEmail').value.trim();
+    const senha = $('authSenha').value;
+
+    btn.disabled = true;
+    mostrarErroAuth('');
+    try {
+        acabouDeLogar = true;
+        if (modoAuth === 'signup') {
+            await createUserWithEmailAndPassword(auth, email, senha);
+        } else {
+            await signInWithEmailAndPassword(auth, email, senha);
+        }
+        fecharModalAuth();
+    } catch (erro) {
+        acabouDeLogar = false;
+        mostrarErroAuth(traduzirErroAuth(erro));
+    } finally {
+        btn.disabled = false;
+    }
+});
+
+$('btnLogout').addEventListener('click', async () => {
+    if (!confirm('quer sair da sua conta na nuvem? seus dados continuam salvos lá ☁')) return;
+    try {
+        await signOut(auth);
+        configModal.classList.remove('active');
+    } catch {
+        alert('ops (｡•́︿•̀｡) não consegui sair agora');
+    }
+});
+
+// Inicia imediatamente em modo local para a tela nunca travar esperando rede
+iniciarModoLocal();
+
+onAuthStateChanged(auth, async (user) => {
     if (unsubConfig) { unsubConfig(); unsubConfig = null; }
     if (unsubFatura) { unsubFatura(); unsubFatura = null; }
 
     if (!user) {
-        globalUid = null;
-        loginContainer.style.display = 'block';
-        appContainer.style.display = 'none';
+        acabouDeLogar = false;
+        iniciarModoLocal();
         return;
     }
 
     globalUid = user.uid;
-    loginContainer.style.display = 'none';
-    appContainer.style.display = 'block';
+    usuarioAtual = user;
+    atualizarUIAccount(user);
+
+    await migrarDadosLocaisParaNuvem(globalUid);
+    acabouDeLogar = false;
 
     unsubConfig = onValue(ref(db, `financas/${globalUid}/config`), (snap) => {
         const primeiraVez = !snap.exists();
@@ -431,15 +699,6 @@ onAuthStateChanged(auth, (user) => {
 filtroMes.addEventListener('change', (e) => {
     if (!e.target.value) e.target.value = mesAtualReal();
     carregarDashboard(e.target.value);
-});
-
-$('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-        await signInWithEmailAndPassword(auth, $('email').value, $('senha').value);
-    } catch (erro) {
-        alert("ops (｡•́︿•̀｡) confere o e-mail e a senha?");
-    }
 });
 
 // ---------- Registrar gasto ----------
@@ -483,7 +742,9 @@ financeForm.addEventListener('submit', async (e) => {
             const mesFatura = mesDaFatura(dataFinal, userConfig.diaFechamento);
             if (i === 0) primeiroMes = mesFatura;
 
-            const chave = push(ref(db, `financas/${globalUid}/faturas/${mesFatura}`)).key;
+            const chave = globalUid
+                ? push(ref(db, `financas/${globalUid}/faturas/${mesFatura}`)).key
+                : gerarIdLocal();
             updates[`${mesFatura}/${chave}`] = {
                 valor,
                 local,
@@ -495,7 +756,11 @@ financeForm.addEventListener('submit', async (e) => {
             };
         }
 
-        await update(ref(db, `financas/${globalUid}/faturas`), updates);
+        if (globalUid) {
+            await update(ref(db, `financas/${globalUid}/faturas`), updates);
+        } else {
+            adicionarGastosLocal(updates);
+        }
 
         financeForm.reset();
         inputDataGasto.value = hojeLocal();
@@ -505,6 +770,8 @@ financeForm.addEventListener('submit', async (e) => {
         if (primeiroMes && primeiroMes !== filtroMes.value) {
             filtroMes.value = primeiroMes;
             carregarDashboard(primeiroMes);
+        } else if (!globalUid) {
+            carregarDashboard(filtroMes.value || mesAtualReal());
         }
 
         if (totalIteracoes > 1) {
@@ -523,7 +790,12 @@ corpoTabela.addEventListener('click', async (e) => {
     const btn = e.target.closest('.btn-delete');
     if (!btn || !confirm("apagar esse gasto? (っ◞‸◟ c)")) return;
     try {
-        await remove(ref(db, `financas/${globalUid}/faturas/${btn.dataset.mes}/${btn.dataset.id}`));
+        if (globalUid) {
+            await remove(ref(db, `financas/${globalUid}/faturas/${btn.dataset.mes}/${btn.dataset.id}`));
+        } else {
+            removerGastoLocal(btn.dataset.mes, btn.dataset.id);
+            carregarDashboard(filtroMes.value || mesAtualReal());
+        }
     } catch (erro) {
         alert("ops (｡•́︿•̀｡) não consegui excluir");
     }

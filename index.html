@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>finanças ⋆˚꩜｡</title>
+    <title>ninho ⋆˚꩜｡</title>
 
     <!-- PWA -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#fdebd3">
+    <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
@@ -22,7 +23,7 @@
 </head>
 <body>
 
-<div id="configModal" class="modal-overlay">
+<div id="configModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
         <h3 id="modalTitle">configurações ⋆˚꩜｡</h3>
         <p id="modalSubtitle">ajuste suas preferências e metas ♡</p>
@@ -184,8 +185,21 @@
 
             <button type="submit" style="margin-bottom: 20px;">salvar preferências ♡</button>
 
+            <!-- CONTA NA NUVEM -->
+            <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 0 0 18px 0;">
+            <div class="account-box" id="configAccountBox">
+                <div class="account-status">
+                    <i class="ph-fill ph-cloud" id="configAccountIcon" aria-hidden="true"></i>
+                    <span id="configAccountText">salvando apenas neste dispositivo</span>
+                </div>
+                <button type="button" id="btnConfigAuth" class="btn-quick">criar conta / entrar</button>
+                <button type="button" id="btnLogout" class="btn-quick btn-logout" hidden>
+                    <i class="ph ph-sign-out" aria-hidden="true"></i> sair da conta
+                </button>
+            </div>
+
             <!-- ZONA DE PERIGO -->
-            <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 0 0 20px 0;">
+            <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 18px 0 20px 0;">
             <h4 style="margin-top:0; margin-bottom:10px; color: #cf6679;">zona de perigo (⊙_⊙;)</h4>
 
             <button type="button" id="btnResetMonth">
@@ -197,22 +211,65 @@
     </div>
 </div>
 
-<!-- Os dois começam ocultos; o app mostra o certo assim que souber se há login -->
-<div class="container" id="loginContainer" style="display: none;">
-    <h2>oi de novo ⋆˚꩜｡</h2>
-    <p style="margin-top:-6px; margin-bottom:16px; opacity:.8;">entra aqui pra ver sua fatura (˶ᵔ ᵕ ᵔ˶)</p>
-    <form id="loginForm">
-        <input type="email" id="email" placeholder="seu e-mail" aria-label="E-mail" autocomplete="username" required style="margin-bottom: 10px;">
-        <input type="password" id="senha" placeholder="sua senha" aria-label="Senha" autocomplete="current-password" required style="margin-bottom: 10px;">
-        <button type="submit">entrar ♡</button>
-    </form>
+<!-- Modal de conta (opcional: salvar dados na nuvem com Google ou e-mail) -->
+<div id="authModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-content auth-modal-content">
+        <h3 id="authModalTitle">salvar na nuvem ☁</h3>
+        <p id="authModalSubtitle">acesse seu ninho de qualquer celular ou computador (˶ᵔ ᵕ ᵔ˶)</p>
+
+        <button type="button" id="btnGoogleAuth" class="btn-google">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            continuar com google
+        </button>
+
+        <div class="auth-divider"><span>ou com e-mail</span></div>
+
+        <div class="auth-tabs" role="tablist" aria-label="modo de acesso">
+            <button type="button" class="auth-tab active" id="tabSignup" role="tab" aria-selected="true">criar conta</button>
+            <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false">já tenho conta</button>
+        </div>
+
+        <form id="authForm">
+            <div class="form-group">
+                <label for="authEmail">e-mail</label>
+                <input type="email" id="authEmail" name="email" placeholder="seu e-mail" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            </div>
+            <div class="form-group">
+                <label for="authSenha">senha</label>
+                <input type="password" id="authSenha" name="password" placeholder="mínimo 6 caracteres" autocomplete="new-password" minlength="6" required>
+            </div>
+            <p class="auth-error" id="authError" role="alert" hidden></p>
+            <button type="submit" id="btnAuthSubmit">criar conta ♡</button>
+        </form>
+
+        <button type="button" id="btnCloseAuthModal" class="btn-quick" style="width: 100%; border: none; text-align: center; justify-content: center; margin-top: 12px;">agora não, continuar sem conta</button>
+    </div>
 </div>
 
-<div class="container app-container" id="appContainer" style="display: none;">
+<div class="container app-container" id="appContainer">
 
     <div class="header-tools">
-        <h2 style="margin: 0;">finanças ⋆˚࿔</h2>
-        <button id="btnSettings" class="btn-icon" title="configurações" aria-label="abrir configurações"><i class="ph ph-gear-six"></i></button>
+        <h2 class="brand-title"><i class="ph-fill ph-bird" aria-hidden="true"></i> ninho ⋆˚࿔</h2>
+        <div class="header-actions">
+            <button type="button" id="btnHeaderAuth" class="btn-quick btn-header-auth" title="conta na nuvem">
+                <i class="ph ph-cloud-arrow-up" aria-hidden="true"></i>
+                <span id="headerAuthLabel">entrar</span>
+            </button>
+            <button type="button" id="btnSettings" class="btn-icon" title="configurações" aria-label="abrir configurações"><i class="ph ph-gear-six"></i></button>
+        </div>
+    </div>
+
+    <div class="cloud-banner" id="cloudBanner" hidden>
+        <div class="cloud-banner-text">
+            <i class="ph-fill ph-cloud-arrow-up" aria-hidden="true"></i>
+            <span><b>quer salvar seus dados</b> para acessar em qualquer celular? crie sua conta ♡</span>
+        </div>
+        <button type="button" id="btnBannerAuth" class="btn-cloud">criar conta ✧</button>
     </div>
 
     <div class="app-layout">

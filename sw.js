@@ -4,7 +4,7 @@
 //
 // IMPORTANTE: ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
 
-const VERSAO = 'fatura-v9';
+const VERSAO = 'ninho-v2';
 
 const ARQUIVOS_DO_APP = [
     './',
@@ -15,6 +15,7 @@ const ARQUIVOS_DO_APP = [
     'js/datas.js',
     'js/csv.js',
     'js/grafico.js',
+    'js/local.js',
     'js/firebase.js',
     'icon-192.png',
     'icon-512.png'

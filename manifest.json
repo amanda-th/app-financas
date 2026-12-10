@@ -1,6 +1,6 @@
 {
-  "name": "Controle de Fatura (Crédito)",
-  "short_name": "Fatura",
+  "name": "ninho — controle de fatura",
+  "short_name": "ninho",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

@@ -104,6 +104,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 .header-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.brand-title { margin: 0; display: inline-flex; align-items: center; gap: 8px; }
+.brand-title i { font-size: 1.12em; color: var(--primary-ink); }
 
 .btn-icon {
     background: transparent; color: var(--primary-ink); border: none;
@@ -368,13 +370,192 @@ th { font-weight: 500; opacity: 0.8; }
 #btnResetMonth:hover { background-color: var(--danger); color: var(--surface-color); }
 #btnResetMonth:disabled { opacity: 0.55; cursor: wait; }
 
+[hidden] { display: none !important; }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.btn-header-auth {
+    font-size: 0.85em;
+    padding: 6px 12px;
+}
+.btn-header-auth.is-cloud {
+    background-color: var(--bg-color);
+    border-color: var(--line-color);
+    color: var(--primary-ink);
+}
+.btn-header-auth.is-cloud:hover {
+    background-color: var(--primary-color);
+    color: var(--on-primary);
+    border-color: var(--primary-color);
+}
+
+.cloud-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background-color: var(--bg-color);
+    border: 1.5px dashed var(--border-color);
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+.cloud-banner-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 220px;
+    min-inline-size: 0;
+}
+.cloud-banner-text i {
+    font-size: 1.45em;
+    color: var(--primary-ink);
+    flex-shrink: 0;
+}
+.btn-cloud {
+    background-color: var(--primary-color);
+    color: var(--on-primary);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.2s, transform 0.1s;
+}
+.btn-cloud:hover { filter: brightness(0.95); }
+.btn-cloud:active { transform: scale(0.98); }
+
+.account-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--line-color);
+}
+.account-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+    min-inline-size: 0;
+    word-break: break-word;
+}
+.account-status i {
+    font-size: 1.25em;
+    color: var(--primary-ink);
+    flex-shrink: 0;
+}
+.btn-logout {
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.auth-modal-content {
+    max-width: 400px;
+}
+.btn-google {
+    width: 100%;
+    padding: 12px 14px;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.98em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+}
+.btn-google:hover {
+    border-color: var(--primary-ink);
+    background-color: color-mix(in srgb, var(--primary-color) 25%, var(--bg-color));
+}
+.btn-google:active { transform: scale(0.99); }
+.btn-google:disabled { opacity: 0.6; cursor: wait; }
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--line-color);
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--line-color);
+}
+.auth-tab {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.auth-tab.active {
+    background-color: var(--surface-color);
+    color: var(--primary-ink);
+    font-weight: 600;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--text-color) 10%, transparent);
+}
+.auth-error {
+    margin: 0 0 10px 0 !important;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--danger) 12%, var(--surface-color));
+    color: var(--danger);
+    font-size: 0.88em !important;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
 @media (min-width: 600px) {
     .app-container {
         max-width: 640px;
         padding: 28px;
     }
     .modal-content {
-        max-width: 500px;
+        max-width: 560px;
+    }
+    .auth-modal-content {
+        max-width: 400px;
     }
     .theme-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
