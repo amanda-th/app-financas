@@ -4,7 +4,7 @@
 //
 // IMPORTANTE: ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
 
-const VERSAO = 'ninho-v4';
+const VERSAO = 'ninho-v5';
 
 const ARQUIVOS_DO_APP = [
     './',
