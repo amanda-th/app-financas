@@ -4,7 +4,7 @@
 //
 // IMPORTANTE: ao mudar qualquer arquivo do app, aumente o número da VERSAO abaixo.
 
-const VERSAO = 'ninho-v5';
+const VERSAO = 'ninho-v6';
 
 const ARQUIVOS_DO_APP = [
     './',
@@ -55,10 +55,10 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(req.url);
 
-    // Arquivos do próprio app: tenta a rede primeiro (pega atualizações) e cai no cache se estiver offline
+    // Arquivos do próprio app: tenta a rede primeiro (sempre validando cache HTTP) e cai no cache se estiver offline
     if (url.origin === self.location.origin) {
         event.respondWith(
-            fetch(req)
+            fetch(req, { cache: 'no-cache' })
                 .then((resposta) => {
                     if (guardavel(resposta)) {
                         const copia = resposta.clone();
