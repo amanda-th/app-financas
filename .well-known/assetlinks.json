@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.web.financas_e5595.twa",
+      "sha256_cert_fingerprints": [
+        "74:88:9D:08:4B:E7:8A:EA:4C:E1:AA:41:64:82:60:7C:31:46:D3:25:3E:40:F7:EF:ED:E1:89:32:3C:C4:E1:85"
+      ]
+    }
+  }
+]
